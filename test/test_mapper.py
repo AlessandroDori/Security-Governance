@@ -30,6 +30,14 @@ def test_exploit_classification():
     assert kb["CVE-2012-2122"]["exploit_class"] == "auth_bypass"
     assert kb["CVE-2018-15473"]["exploit_class"] == "info_leak"
     assert kb["CVE-2021-44228"]["exploit_class"] == "rce"
+    assert kb["CVE-2011-2523"]["exploit_class"] == "rce"            # vsftpd backdoor: "opens a shell"
+    assert kb["CVE-2021-22205"]["exploit_class"] == "rce"           # GitLab: "remote command execution"
+    assert kb["CVE-2021-43798"]["exploit_class"] == "file_read"     # Grafana: "directory traversal"
+
+
+def test_no_cve_is_left_unclassified():
+    kb = vuln.load_kb()
+    assert not [c for c, r in kb.items() if c.startswith("CVE-") and r["exploit_class"] == "unknown"]
 
 
 def test_every_vulnerability_is_reported_never_dropped():

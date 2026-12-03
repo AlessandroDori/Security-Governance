@@ -1,6 +1,6 @@
 {
- "passed": 0,
+ "passed": 50,
  "failed": 0,
- "seconds": 0.0,
- "line": ""
+ "seconds": 4.0,
+ "line": "50 passed in 3.66s"
 }

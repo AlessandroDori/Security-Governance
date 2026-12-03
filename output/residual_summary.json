@@ -1,28 +1,23 @@
 {
  "30%": {
   "plan": [
-   "M01",
-   "M02",
-   "M03",
    "M07",
-   "M08",
    "M09",
-   "M10",
    "M12",
-   "M15",
+   "M14",
    "M16",
    "M17"
   ],
   "by_stride": {
    "Tampering": {
-    "total": 19,
-    "covered": 4,
-    "pct": 21.1
+    "total": 22,
+    "covered": 0,
+    "pct": 0.0
    },
    "Elevation of privilege": {
-    "total": 39,
-    "covered": 17,
-    "pct": 43.6
+    "total": 42,
+    "covered": 10,
+    "pct": 23.8
    },
    "Denial of service": {
     "total": 23,
@@ -35,18 +30,18 @@
     "pct": 0.0
    },
    "Information disclosure": {
-    "total": 21,
-    "covered": 2,
-    "pct": 9.5
+    "total": 22,
+    "covered": 0,
+    "pct": 0.0
    },
    "Spoofing": {
-    "total": 24,
-    "covered": 9,
-    "pct": 37.5
+    "total": 25,
+    "covered": 10,
+    "pct": 40.0
    }
   },
-  "uncovered": 108,
-  "total": 140
+  "uncovered": 128,
+  "total": 148
  },
  "60%": {
   "plan": [
@@ -54,6 +49,7 @@
    "M02",
    "M03",
    "M05",
+   "M06",
    "M07",
    "M08",
    "M09",
@@ -66,14 +62,14 @@
   ],
   "by_stride": {
    "Tampering": {
-    "total": 19,
-    "covered": 6,
-    "pct": 31.6
+    "total": 22,
+    "covered": 7,
+    "pct": 31.8
    },
    "Elevation of privilege": {
-    "total": 39,
-    "covered": 19,
-    "pct": 48.7
+    "total": 42,
+    "covered": 20,
+    "pct": 47.6
    },
    "Denial of service": {
     "total": 23,
@@ -86,23 +82,23 @@
     "pct": 0.0
    },
    "Information disclosure": {
-    "total": 21,
-    "covered": 2,
-    "pct": 9.5
+    "total": 22,
+    "covered": 3,
+    "pct": 13.6
    },
    "Spoofing": {
-    "total": 24,
-    "covered": 9,
-    "pct": 37.5
+    "total": 25,
+    "covered": 10,
+    "pct": 40.0
    }
   },
-  "uncovered": 104,
-  "total": 140
+  "uncovered": 108,
+  "total": 148
  },
  "treatment_counts_60": {
   "avoid": 2,
   "transfer": 8,
-  "reduce": 79,
+  "reduce": 83,
   "accept": 15
  },
  "treatment_by_stride_60": {
@@ -112,7 +108,7 @@
   },
   "Elevation of privilege": {
    "avoid": 2,
-   "reduce": 18
+   "reduce": 20
   },
   "Information disclosure": {
    "reduce": 19
@@ -124,7 +120,7 @@
    "reduce": 15
   },
   "Tampering": {
-   "reduce": 13
+   "reduce": 15
   }
  }
 }

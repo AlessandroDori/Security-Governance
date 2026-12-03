@@ -1,28 +1,28 @@
 {
- "total": 140,
+ "total": 148,
  "by_stride": {
-  "Spoofing": 24,
-  "Tampering": 19,
+  "Spoofing": 25,
+  "Tampering": 22,
   "Repudiation": 14,
-  "Information disclosure": 21,
+  "Information disclosure": 22,
   "Denial of service": 23,
-  "Elevation of privilege": 39
+  "Elevation of privilege": 42
  },
  "by_element_type": {
-  "process": 76,
+  "process": 84,
   "datastore": 18,
   "external": 6,
   "flow": 22,
   "trust": 18
  },
- "elements_with_threats": 47,
- "no_mitigation": 104,
+ "elements_with_threats": 48,
+ "no_mitigation": 106,
  "no_mitigation_by_stride": {
   "Denial of service": 23,
   "Repudiation": 14,
   "Information disclosure": 19,
-  "Tampering": 13,
-  "Elevation of privilege": 20,
+  "Tampering": 14,
+  "Elevation of privilege": 21,
   "Spoofing": 15
  },
  "top": [
@@ -42,7 +42,7 @@
    "impact": 5,
    "severity": 15,
    "mitigations": "none",
-   "id": "TH116"
+   "id": "TH124"
   },
   {
    "element_id": "U3",
@@ -60,7 +60,7 @@
    "impact": 5,
    "severity": 15,
    "mitigations": "M10",
-   "id": "TH122"
+   "id": "TH130"
   },
   {
    "element_id": "H01",
@@ -186,7 +186,7 @@
    "impact": 4,
    "severity": 12,
    "mitigations": "none",
-   "id": "TH095"
+   "id": "TH103"
   },
   {
    "element_id": "ext-employee",
@@ -204,7 +204,7 @@
    "impact": 4,
    "severity": 12,
    "mitigations": "none",
-   "id": "TH099"
+   "id": "TH107"
   },
   {
    "element_id": "F1",
@@ -222,7 +222,7 @@
    "impact": 4,
    "severity": 12,
    "mitigations": "none",
-   "id": "TH101"
+   "id": "TH109"
   },
   {
    "element_id": "F9",
@@ -240,7 +240,7 @@
    "impact": 4,
    "severity": 12,
    "mitigations": "none",
-   "id": "TH111"
+   "id": "TH119"
   }
  ]
 }

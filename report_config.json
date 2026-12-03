@@ -2,10 +2,16 @@
   "title": "Automated Threat Modeling of ACME Retail Ltd",
   "course": "Security Governance, AY 2026-27 - Homework HW3",
   "deadline": "11 December 2026",
-  "repository_url": "https://github.com/AlessandroDori/Magistrale/tree/main/Security%20Governance",
+  "repository_url": "https://github.com/AlessandroDori/Security-Governance",
   "members": [
-    {"name": "Alessandro Dori", "student_id": "1843237", "role": "",
-     "responsibilities": "", "contribution": ""}
+    {
+      "name": "Alessandro Dori",
+      "student_id": "1843237",
+      "role": "Sole author",
+      "responsibilities": "Whole project: system model and LOADER, DFD and STRIDE analysis, CVE-to-CAPEC/ATT&CK MAPPER, attack graph and risk model (AG), mitigation planning (MITIGATE), automated tests and final report",
+      "contribution": "100%"
+    }
   ],
+  "members_note": "Individual submission: the whole homework was carried out by a single student.",
   "ai_declaration": "Generative AI was used in this project. The assistant Claude (Anthropic, model Claude Sonnet 5.5) was used interactively to design and write the scripts, the tests, the offline knowledge base and a first draft of this report. The author(s) supplied the assignment and network.json, decided the scope, reviewed the outputs, and are responsible for every statement."
 }

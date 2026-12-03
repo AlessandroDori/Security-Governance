@@ -7,13 +7,13 @@
  "cve_with_cwe": 19,
  "cve_with_capec": 15,
  "cve_full_primary_chain": 6,
- "cve_mapped_any_chain": 19,
+ "cve_mapped_any_chain": 22,
  "mc_full_primary_chain": 1,
  "mc_mapped_any_chain": 2,
  "cve_with_cwe_pct": 86.4,
  "cve_with_capec_pct": 68.2,
  "cve_full_primary_chain_pct": 27.3,
- "cve_mapped_any_chain_pct": 86.4,
+ "cve_mapped_any_chain_pct": 100.0,
  "unmapped_or_partial": [
   {
    "id": "CVE-2021-41773",
@@ -45,7 +45,7 @@
    "status": "PARTIAL",
    "broken_at": "ATT&CK",
    "reason": "CAPEC-108, CAPEC-15, CAPEC-43, CAPEC-6, CAPEC-88 carry no ATT&CK mapping present in the bundle",
-   "fallback": ""
+   "fallback": "T1190"
   },
   {
    "id": "CVE-2017-0144",
@@ -101,7 +101,7 @@
    "status": "NONE",
    "broken_at": "CWE",
    "reason": "the weakness list is ['NVD-CWE-noinfo']: there is no CWE to follow",
-   "fallback": "T1068"
+   "fallback": "T1210"
   },
   {
    "id": "CVE-2022-26134",
@@ -117,7 +117,7 @@
    "status": "PARTIAL",
    "broken_at": "CAPEC",
    "reason": "no CAPEC pattern lists CWE-755 as a related weakness",
-   "fallback": ""
+   "fallback": "T1210"
   },
   {
    "id": "CVE-2022-0847",
@@ -149,14 +149,10 @@
    "status": "PARTIAL",
    "broken_at": "ATT&CK",
    "reason": "CAPEC-126, CAPEC-64, CAPEC-76, CAPEC-78, CAPEC-79 carry no ATT&CK mapping present in the bundle",
-   "fallback": ""
+   "fallback": "T1210"
   }
  ],
- "fully_unmapped": [
-  "CVE-2011-2523",
-  "CVE-2017-5638",
-  "CVE-2021-43798"
- ],
+ "fully_unmapped": [],
  "stride_rationale": "A technique takes the STRIDE category of the security property it violates in the target. Exploiting a service alters what the host runs (Tampering) and gives rights the attacker should not have (Elevation of privilege); privilege escalation is Elevation of privilege; use of stolen, default or guessed accounts is Spoofing (and Elevation of privilege when the account is privileged); account and credential discovery is Information disclosure; log clearing and tool disabling is Repudiation; impact techniques are Tampering or Denial of service. Technique-specific rules are applied first, otherwise the union over the technique's tactics. Sub-techniques inherit the tag of their parent.",
  "pins": [
   {
@@ -181,6 +177,6 @@
   "classification rule",
   "nvd"
  ],
- "generated": "2026-12-03 10:30 UTC",
+ "generated": "2026-12-03 12:13 UTC",
  "seconds": 0.41
 }

@@ -320,7 +320,9 @@ def build_assumptions(raw):
     notes.append({
         "id": "A5", "kind": "exploit-effect", "modifies_json": True,
         "title": "CVE-2021-41773 (Apache 2.4.49) is treated as code execution, not only as file read",
-        "rationale": ("The NVD vector of CVE-2021-41773 is confidentiality-only (path traversal). The scenario names Apache "
+        "rationale": ("In the offline knowledge base CVE-2021-41773 is confidentiality-only (path traversal); the current NVD "
+                      "record (C:H/I:H/A:H, 'remote code execution' in the description) already agrees with this assumption, "
+                      "which therefore matters only when the NVD records are not available. The scenario names Apache "
                       "2.4.49 among the headline vulnerabilities and the web shop is the obvious Internet entry point; the "
                       "same flaw is exploited for code execution when CGI handling is enabled, and no CGI setting is given in "
                       "the data. We take the pessimistic reading and run a sensitivity analysis with the strict NVD reading "

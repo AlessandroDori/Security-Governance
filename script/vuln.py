@@ -54,10 +54,11 @@ def base_score(vec):
 
 
 RULES = [  # (class, phrases that identify it in the NVD summary)
-    ("rce", ("remote code execution", "command shell", "execute arbitrary code", "code execution")),
+    ("rce", ("remote code execution", "command shell", "execute arbitrary code", "execute arbitrary commands",
+             "code execution", "command execution", "opens a shell")),
     ("remote_privesc", ("elevation of privilege",)),
     ("auth_bypass", ("authentication bypass", "bypass authentication", "without knowing the password")),
-    ("file_read", ("file read", "read arbitrary files", "path traversal", "arbitrary local file")),
+    ("file_read", ("file read", "read arbitrary files", "path traversal", "directory traversal", "arbitrary local file")),
     ("info_leak", ("enumeration",)),
 ]
 
@@ -92,7 +93,11 @@ def parse_nvd_cve(doc):
     metrics = cve.get("metrics", {})
     for key in ("cvssMetricV31", "cvssMetricV30"):
         if metrics.get(key):
-            prim = next((m for m in metrics[key] if m.get("type") == "Primary"), metrics[key][0])
+            # Primary score first; when NVD marks none as Primary (e.g. CVE-2020-1472), prefer NVD's own
+            # assessment over a vendor (CNA) score, and only then take the first entry.
+            prim = (next((m for m in metrics[key] if m.get("type") == "Primary"), None)
+                    or next((m for m in metrics[key] if m.get("source") == "nvd@nist.gov"), None)
+                    or metrics[key][0])
             out["vector"] = prim["cvssData"]["vectorString"]
             out["base_score"] = prim["cvssData"]["baseScore"]
             break

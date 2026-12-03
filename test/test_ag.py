@@ -54,10 +54,13 @@ def test_preconditions(world):
     assert not any(ag.states[e["src"]][0] == INTERNET for e in edges_of(ag, "CVE-2020-1472"))
 
 
-def test_strict_nvd_removes_the_apache_step(world):
+def test_strict_nvd_follows_the_nvd_class_of_the_apache_flaw(world):
     net, kb, ag = world
-    assert edges_of(ag, "CVE-2021-41773")
-    assert not edges_of(agmod.AttackGraph(net, kb, strict_nvd=True), "CVE-2021-41773")
+    assert edges_of(ag, "CVE-2021-41773")                       # A5: always a code-execution step
+    strict = agmod.AttackGraph(net, kb, strict_nvd=True)
+    # without A5 the step exists only if the record itself says code execution (current NVD record: yes;
+    # offline KB: path traversal / file read only, so no step)
+    assert bool(edges_of(strict, "CVE-2021-41773")) == (kb["CVE-2021-41773"]["exploit_class"] == "rce")
 
 
 def test_goal_g2_has_a_single_step_path(world):

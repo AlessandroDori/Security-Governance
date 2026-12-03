@@ -8,7 +8,7 @@ the attack graph with risk figures, the mitigation plans and one PDF report.
 | Folder / file | Content |
 |---|---|
 | `script/` | `loader.py` (LOADER), `dfd.py` + `stride.py` (STRIDE), `mapper.py` (MAPPER), `ag.py` (AG), `mitigate.py` (MITIGATE), supporting modules (`model.py`, `vuln.py`, `fetch_libs.py`), `report.py`, `run_all.py` |
-| `test/` | 49 automated checks (pytest): input rejection, reachability, CVSS arithmetic, pre/postconditions, risk model, optimality of the exact plan |
+| `test/` | 50 automated checks (pytest): input rejection, reachability, CVSS arithmetic, pre/postconditions, risk model, optimality of the exact plan |
 | `output/` | everything the scripts write: DFDs (PNG), reachability matrices, threat table, mapping table, heatmap, attack paths and graphs, mitigation plans, residual risk, and the report PDF |
 | `data/` | `network.json` (input), `security_goals.json`, `cve_kb.json` (offline CVE knowledge base), `libs/` (CAPEC and ATT&CK files) |
 | `report_config.json` | members, roles, repository link and the generative-AI declaration used by the report |

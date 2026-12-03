@@ -161,7 +161,8 @@ def build():
     for m in cfg["members"]:
         rows.append([e(m["name"]), e(m["student_id"]), e(m["role"]), e(m["responsibilities"]), e(m["contribution"])])
     story.append(table(rows, [0.15, 0.09, 0.20, 0.40, 0.16]))
-    story.append(P(e(cfg["members_note"]), "Small"))
+    if cfg.get("members_note"):
+        story.append(P(e(cfg["members_note"]), "Small"))
     if any("[" in m["name"] for m in cfg["members"]):
         story.append(P("TEMPLATE FIELDS ARE STILL PRESENT: edit report_config.json and rebuild before submitting.", "Warn"))
 
@@ -414,8 +415,16 @@ def build():
     for k, v in sens.items():
         rows.append([names.get(k, k)] + [f"{v['max'][g]['risk']:.2f}" for g in goal_ids] + [f"{v['S1'][g]['risk']:.2f}" for g in goal_ids])
     story.append(table(rows, [0.38, 0.1, 0.1, 0.1, 0.11, 0.11, 0.1]))
-    story.append(P("Table 9 - Sensitivity of the target risk to the two judgement calls. Absolute values move with the window; the ranking G2 > G1 > G3 and the shape of the paths do not. "
-                   "Treating the Apache flaw as file read only (A5 off) does not change any value: the external attacker has other doors, so A5 is not decisive.", "Cap"))
+    top_goal = {k: max(goal_ids, key=lambda g: v["max"][g]["risk"]) for k, v in sens.items()}
+    rank_txt = (f"{top_goal['base']} stays the riskiest goal in every variant" if len(set(top_goal.values())) == 1
+                else "the riskiest goal changes between variants")
+    order = {k: tuple(sorted(goal_ids, key=lambda g: -v["max"][g]["risk"])) for k, v in sens.items()}
+    if len(set(order.values())) > 1:
+        rank_txt += ", while the order of the other two goals depends on the window"
+    story.append(P(f"Table 9 - Sensitivity of the target risk to the two judgement calls. Absolute values move with the window; {rank_txt}, and the shape of the paths does not change. "
+                   + ("Without A5 the values are the same: the current NVD record of CVE-2021-41773 already describes code execution, and the external attacker has other doors anyway, so A5 is not decisive."
+                      if sens.get("strict_nvd") == sens.get("base") else
+                      "Without A5 the Apache flaw is file read only and gives no privilege; the change in the row above shows how much A5 weighs."), "Cap"))
     story.append(PageBreak())
 
     # ---------------------------------------------------------------------------------------- task 5
@@ -443,7 +452,7 @@ def build():
                          " / ".join(f"{p['goal_risk'][g]:.2f}" for g in goal_ids), " / ".join(f"{p['surviving_paths'][g]:,}".replace(",", ".") for g in goal_ids), f"{p['worst_if_one_fails']:.2f}"])
     story.append(table(rows, [0.13, 0.13, 0.27, 0.09, 0.13, 0.14, 0.11]))
     story.append(P("Table 10 - Risk per goal, surviving paths (up to 8 steps) and money spent. The last column is the sum of the three goal risks when one chosen mitigation fails, worst case; "
-                   "for the baseline the sum is 24.46.", "Cap"))
+                   f"for the baseline the sum is {sum(base['goal_risk'][g] for g in goal_ids):.2f}.", "Cap"))
     ex30, gr30, cv30, ro30 = (mit["plans"]["30%"][k] for k in ("exact", "greedy", "cvss_first", "robust"))
     ro60 = mit["plans"]["60%"]["robust"]
     story.append(P(f"<b>What the comparison says.</b> The exact optimum closes <i>every</i> path to the three goals with {len(ex30['mitigations'])} mitigations ({' '.join(ex30['mitigations'])}) for {fmt_eur(ex30['cost'])}, "
@@ -468,7 +477,7 @@ def build():
     chokes = {g: [r for r in crit if float(r[f"share_{g}_pct"]) >= 99.99 and r["type"] in ("cve", "trust", "mc")] for g in goal_ids}
     story.append(P(f"<b>The critical vulnerability</b> is {e(top['element'])}: it lies on {top['share_of_all_paths_pct']}% of all enumerated paths. It also has the maximum CVSS score (10.0), "
                    f"so it is a fair test of the claim that CVSS alone is not the right guide. Removing it breaks most paths but lowers the risk only for G2, from {base['goal_risk']['G2']:.2f} to {top['risk_G2_if_removed']}: "
-                   "the risk is set by the <i>best remaining</i> path, and the insider on the admin workstation keeps a two-step route (the sudo flaw, then the cached credentials T6). Meanwhile the other four CVSS 10.0 vulnerabilities (Pulse Secure, Struts, GitLab, Log4Shell) "
+                   "the risk is set by the <i>best remaining</i> path, and the insider on the admin workstation keeps a two-step route (the sudo flaw, then the cached credentials T6). Meanwhile the other CVSS 10.0 vulnerabilities (Pulse Secure, GitLab, Log4Shell) and Struts (9.8) "
                    "lie on many paths each yet, removed alone, change none of the three goal risks. The opposite case is a choke point that CVSS scores low: " +
                    "; ".join(f"for {g} the element{'s' if len(v) > 1 else ''} on practically every path {'are' if len(v) > 1 else 'is'} {e(', '.join(x['element'] for x in v[:3]))}" for g, v in chokes.items() if v) +
                    ". The Dirty COW kernel flaw on the customer database (CVSS 7.8) is a cut vertex for G1: its patch (M09, with the MySQL upgrade) is the only single mitigation that brings G1 to zero. "
@@ -479,7 +488,8 @@ def build():
         rows.append([m, e(v["name"]), f"{v['cost']:,}".replace(",", "."), *(f"{v['goal_risk'][g]:.2f}" for g in goal_ids),
                      " / ".join(f"{100 * v['paths_removed'][g] / base['paths'][g]:.0f}%" for g in goal_ids)])
     story.append(table(rows, [0.05, 0.36, 0.08, 0.06, 0.06, 0.06, 0.33]))
-    story.append(P("Table 12 - Effect of each mitigation alone: goal risks after applying it (baseline 8.23, 9.20, 7.03) and the share of paths it removes. Most single measures leave the risk unchanged because the attacker has a parallel route "
+    base_txt = ", ".join(f"{base['goal_risk'][g]:.2f}" for g in goal_ids)
+    story.append(P(f"Table 12 - Effect of each mitigation alone: goal risks after applying it (baseline {base_txt}) and the share of paths it removes. Most single measures leave the risk unchanged because the attacker has a parallel route "
                    "(M09 closes G1 alone; M07 and M17 lower G2 and G3 slightly); M16, M12 and M18 change no goal risk alone, and M14 (EDR) lowers all three but removes no path.", "Cap"))
 
     story.append(P("7.4 Why a cheap plan can beat an expensive one", "H2"))
@@ -528,7 +538,7 @@ def build():
     story.append(P(f"Immediately, with the smallest spend: patch Zerologon (M07, 3.000 EUR), remove the cached administrator credentials and the credential chains (M12, 10.000 EUR), disable SSH passwords on the jump host "
                    f"(M17, 500 EUR) and patch Apache and Struts on the web shop and the application server (M01, M06, 9.000 EUR): this is the exact optimum, {' '.join(ex30['mitigations'])}, "
                    f"{fmt_eur(ex30['cost'])}, and it closes every modelled path. Because that plan fails badly if one measure does not work, use the 30% budget for the fault-tolerant plan instead: "
-                   f"{' '.join(r30['mitigations'])} costs {fmt_eur(r30['cost'])} and adds the database upgrade (M09), the EDR (M14, 45.000 EUR) and the printer password (M16). If the 60% budget is available, add the patches of the Internet-facing hosts (M01 to M03), of the Windows workstations (M05) and of the remaining internal services (M06, M08, M15), "
+                   f"{' '.join(r30['mitigations'])} costs {fmt_eur(r30['cost'])}: it keeps M07, M12 and M17, replaces the two web patches with the database upgrade (M09), and adds the EDR (M14, 45.000 EUR) and the printer password (M16). If the 60% budget is available, add the patches of the Internet-facing hosts (M01 to M03), of the Windows workstations (M05) and of the remaining internal services (M06, M08, M15), "
                    f"and block the direct web-shop flow (M10): {' '.join(r60['mitigations'])}, {fmt_eur(r60['cost'])}. Alongside, treat the residual risk: transfer flooding, forward logs, add TLS, "
                    "delete or document the three unlisted flows. Do not spend on the IDS or on corp-lan segmentation before these."))
     story.append(P("8.4 Did we do a good job?", "H2"))
@@ -536,10 +546,15 @@ def build():
     story.append(P(f"<b>What supports the result.</b> {t_line}; they cover input rejection, reachability semantics, the CVSS arithmetic (every score in the knowledge base is recomputed from its vector), the pre- and postconditions, "
                    "the equality of the exact risk with the best enumerated path, the monotonicity of risk under added mitigations, and the optimality of the exact plan against an independent brute force. We broke two rules "
                    "on purpose to confirm that the tests fail when they should. Two independent computations of the same quantity (shortest-path risk and path enumeration) agree. The sensitivity analysis shows that the "
-                   "two judgement calls we could not avoid, the response window and the Apache reading, change the numbers but not the ranking or the choice of plan."))
-    story.append(P("<b>What limits it.</b> (1) In this build the official CAPEC, ATT&CK and NVD data could not be downloaded; the mapping and the CWE column come from an unverified offline snapshot and must be regenerated "
-                   "(the attack graph and the mitigation results depend only on the CVSS vectors and exploit classes of the offline knowledge base, also written from memory: if NVD "
-                   "differs, the pipeline must be rerun, and the sensitivity analysis suggests the conclusions are robust to small changes). (2) Step probabilities and times, the window W and the impact scale are modelling choices, not measurements; "
+                   "two judgement calls we could not avoid, the response window and the Apache reading, change the numbers but not the riskiest goal or the choice of plan."))
+    lim1 = ("(1) The CVE data come from the NVD records and the mappings from the official CAPEC and ATT&CK files pinned in section 2, but the exploit class of each CVE "
+            "(code execution, privilege escalation, file read...) is derived from the NVD description by keyword rules: we checked the result for every CVE, and a test fails if one is left unclassified, "
+            "but a new or reworded record could still be misread. NVD records also change over time (CVE-2021-41773 is now described as code execution), so the pipeline should be rerun when they do."
+            if mode == "official" else
+            "(1) In this build the official CAPEC, ATT&CK and NVD data could not be downloaded; the mapping and the CWE column come from an unverified offline snapshot and must be regenerated "
+            "(the attack graph and the mitigation results depend only on the CVSS vectors and exploit classes of the offline knowledge base, also written from memory: if NVD "
+            "differs, the pipeline must be rerun, and the sensitivity analysis suggests the conclusions are robust to small changes).")
+    story.append(P("<b>What limits it.</b> " + lim1 + " (2) Step probabilities and times, the window W and the impact scale are modelling choices, not measurements; "
                    "the report says so and tests them, but a real engagement would calibrate them with incident data. (3) The model contains only the steps the data defines: it has no phishing, no credential theft beyond the "
                    "declared trusts and no zero-days, so a risk of zero means <i>no path in this model</i>, which is why we recommend the fault-tolerant plan. (4) Assumptions A1 to A5 were needed because the file is "
                    "silent; the owner should confirm them, above all A1 (flat zones) and A4 (the reverse proxy relays the wiki). (5) The path counts depend on a depth limit; the risk figures do not."))
