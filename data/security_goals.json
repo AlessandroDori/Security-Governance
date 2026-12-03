@@ -1,0 +1,47 @@
+{
+ "_note": "Security goals derived from the business roles in network.json (criticality, data_assets, goals G1-G3).",
+ "goals": [
+  {
+   "id": "SG1",
+   "property": "Confidentiality",
+   "asset": "H20 db-customers (customer-pii, payment-tokens)",
+   "linked_goal": "G1",
+   "justification": "Highest-criticality (5) store of personal and payment data. Disclosure triggers GDPR notification duties, card-scheme obligations and direct reputational loss for an online retailer."
+  },
+  {
+   "id": "SG2",
+   "property": "Integrity and availability",
+   "asset": "H13 dc01 (ad-database, password-hashes)",
+   "linked_goal": "G2",
+   "justification": "Domain controller (criticality 5). Whoever controls it controls every Windows identity and, through trusts T7 and T8, the file server and the jump host: one compromise defeats all other controls."
+  },
+  {
+   "id": "SG3",
+   "property": "Confidentiality",
+   "asset": "H21 db-finance (ledger, payroll) and H22 db-hr (hr-records)",
+   "linked_goal": "G3",
+   "justification": "Financial and payroll data are subject to accounting and labour-law confidentiality; reading them needs only user rights (G3), so the bar for the attacker is low."
+  },
+  {
+   "id": "SG4",
+   "property": "Availability",
+   "asset": "H01 web-shop and H04 vpn-gw (Internet-facing, criticality 4)",
+   "linked_goal": "-",
+   "justification": "Revenue and remote work depend on them; they are directly reachable from the Internet and the natural target of denial of service."
+  },
+  {
+   "id": "SG5",
+   "property": "Integrity of trust boundaries",
+   "asset": "Firewall rule base and the nine trust relations",
+   "linked_goal": "-",
+   "justification": "The attack paths are made of permitted flows and stored credentials, not only of CVEs; keeping rules minimal and credentials non-reusable limits the blast radius."
+  },
+  {
+   "id": "SG6",
+   "property": "Accountability",
+   "asset": "H19 log-server (audit-logs) and the log forwarding paths",
+   "linked_goal": "-",
+   "justification": "Without trustworthy logs from every zone, intrusions cannot be detected or attributed, and the IDS (M18) has nothing to correlate."
+  }
+ ]
+}

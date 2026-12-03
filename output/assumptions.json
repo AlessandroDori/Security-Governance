@@ -1,0 +1,74 @@
+[
+ {
+  "id": "A1",
+  "kind": "policy",
+  "modifies_json": true,
+  "title": "Traffic inside a zone is not filtered (each zone is one flat network segment)",
+  "rationale": "firewall_rules contains only inter-zone rules, yet the declared trust relations T4 (H16 to H17) and T7 (H13 to H14) are both intra-zone and could not work if intra-zone traffic were blocked. We therefore model zones as flat segments. This is also the pessimistic choice for a threat model, because it never hides a path. Segmenting inside zones is not among the 18 mitigations.",
+  "evidence": "trust_relations T4 and T7 connect hosts of the same zone"
+ },
+ {
+  "id": "A2",
+  "kind": "missing-firewall-rule",
+  "modifies_json": true,
+  "title": "Added firewall rule H13 to H26 on port 22 (needed by trust T8)",
+  "rationale": "Trust T8 states that the domain-admin credentials held on the domain controller give root on the jump host. A credential can only be used if its holder can reach the target, but no rule allows traffic from server-lan to mgmt on SSH (the only server-lan to mgmt rule is H27 port 3000). Without the rule T8 would be a dead edge and the analysis would silently ignore a relation the data declares. The rule is the minimal change that makes the data self-consistent.",
+  "evidence": "trust T8 H13 to H26; no allow rule server-lan to mgmt on port 22"
+ },
+ {
+  "id": "A3",
+  "kind": "scenario",
+  "modifies_json": true,
+  "title": "Added attacker scenario S3: user-level foothold on H11",
+  "rationale": "H11 is the admin workstation with cached domain-admin credentials (trust T6) and mitigation M12 exists to remove them. H11 exposes no service with a known CVE, so with only S1 and S2 trust T6 could never be exercised and M12 would look useless. A phished administrator is the textbook way to obtain that foothold, and it is the scenario the data was clearly built around.",
+  "evidence": "H11 data asset 'domain-admin-credentials-cached'; trust T6; mitigation M12"
+ },
+ {
+  "id": "A4",
+  "kind": "traffic-relay",
+  "modifies_json": true,
+  "title": "H06 (reverse-proxy) transparently relays HTTP to H15:8090",
+  "rationale": "A reverse proxy publishes an internal application: a client reaches the back end without compromising the proxy. The firewall rule from the proxy to the wiki exists for that purpose and the proxy's role says so. Without this assumption the unauthenticated Confluence RCE would be wrongly treated as unreachable from the Internet. Note that the relay also lets corp-lan reach the wiki even when direct access is segmented (mitigation M11).",
+  "evidence": "role 'Reverse proxy for intranet apps'; firewall rule H06 to H15:8090"
+ },
+ {
+  "id": "A5",
+  "kind": "exploit-effect",
+  "modifies_json": true,
+  "title": "CVE-2021-41773 (Apache 2.4.49) is treated as code execution, not only as file read",
+  "rationale": "The NVD vector of CVE-2021-41773 is confidentiality-only (path traversal). The scenario names Apache 2.4.49 among the headline vulnerabilities and the web shop is the obvious Internet entry point; the same flaw is exploited for code execution when CGI handling is enabled, and no CGI setting is given in the data. We take the pessimistic reading and run a sensitivity analysis with the strict NVD reading (AG option --strict-nvd), reported in the AG section.",
+  "evidence": "scenario text in the assignment; H01 is the only web-facing host with an application CVE"
+ },
+ {
+  "id": "R1",
+  "kind": "model-rule",
+  "modifies_json": false,
+  "title": "Privilege gained by a remote code execution",
+  "rationale": "The account privilege listed on the host is used (www-data, tomcat give user; SYSTEM, admin, Administrator give root). Exception: operating-system services on Windows hosts (SMB, RDP, Print Spooler) run as SYSTEM, so exploiting them gives root even if the inventory lists an ordinary user account.",
+  "evidence": "hosts H07, H08, H10 (Windows) and H03, H04, H13 (root accounts)"
+ },
+ {
+  "id": "R2",
+  "kind": "model-rule",
+  "modifies_json": false,
+  "title": "Time and probability of steps without a CVSS vector",
+  "rationale": "CVE steps use the CVSS 3.1 exploitability sub-score divided by its maximum (3.887) as success probability. Misconfigurations and trust relations have no CVSS: fixed analyst estimates are used (default credentials 0.9, SSH password guessing without lockout 0.5, credential reuse 0.8 to 0.9).",
+  "evidence": "no CVSS exists for MC1, MC2 and T1..T9"
+ },
+ {
+  "id": "R3",
+  "kind": "model-rule",
+  "modifies_json": false,
+  "title": "Database protocols are treated as unencrypted",
+  "rationale": "The data flows only name MySQL and PostgreSQL; no TLS is declared. Until the owner confirms otherwise, STRIDE assumes cleartext for HTTP, FTP, MySQL and PostgreSQL, and protected channels for HTTPS and SSH.",
+  "evidence": "data_flows F2, F3, F4, F8, F10"
+ },
+ {
+  "id": "R4",
+  "kind": "model-rule",
+  "modifies_json": false,
+  "title": "Scope of the two 'fully patched' claims",
+  "rationale": "The assignment calls the db-zone a patched distractor, but network.json lists CVEs on H20 and H21; only H22 (role 'HR database (fully patched)') has none. The data prevails over the summary table: H20 and H21 are analysed with their CVEs, H22 is the distractor.",
+  "evidence": "hosts H20, H21, H22"
+ }
+]

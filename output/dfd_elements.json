@@ -1,0 +1,608 @@
+[
+ {
+  "id": "ext-customer",
+  "kind": "external",
+  "name": "Customer",
+  "zone": "internet"
+ },
+ {
+  "id": "ext-partner",
+  "kind": "external",
+  "name": "Partner",
+  "zone": "internet"
+ },
+ {
+  "id": "ext-employee",
+  "kind": "external",
+  "name": "Employee",
+  "zone": "internet"
+ },
+ {
+  "id": "H01",
+  "kind": "process",
+  "name": "web-shop",
+  "zone": "dmz",
+  "criticality": 4,
+  "role": "Public e-commerce front end",
+  "data": [
+   "catalogue",
+   "orders-cache"
+  ]
+ },
+ {
+  "id": "H02",
+  "kind": "process",
+  "name": "dns",
+  "zone": "dmz",
+  "criticality": 2,
+  "role": "Public DNS",
+  "data": [
+   "zone-files"
+  ]
+ },
+ {
+  "id": "H03",
+  "kind": "process",
+  "name": "mail-gw",
+  "zone": "dmz",
+  "criticality": 3,
+  "role": "Mail gateway",
+  "data": [
+   "mailboxes"
+  ]
+ },
+ {
+  "id": "H04",
+  "kind": "process",
+  "name": "vpn-gw",
+  "zone": "dmz",
+  "criticality": 4,
+  "role": "Remote-access VPN",
+  "data": [
+   "vpn-credentials"
+  ]
+ },
+ {
+  "id": "H05",
+  "kind": "process",
+  "name": "ftp-partners",
+  "zone": "dmz",
+  "criticality": 1,
+  "role": "Partner file exchange",
+  "data": [
+   "partner-files"
+  ]
+ },
+ {
+  "id": "H06",
+  "kind": "process",
+  "name": "reverse-proxy",
+  "zone": "dmz",
+  "criticality": 2,
+  "role": "Reverse proxy for intranet apps",
+  "data": []
+ },
+ {
+  "id": "H07",
+  "kind": "process",
+  "name": "ws-reception",
+  "zone": "corp-lan",
+  "criticality": 1,
+  "role": "Corporate endpoint",
+  "data": [
+   "user-files"
+  ]
+ },
+ {
+  "id": "H08",
+  "kind": "process",
+  "name": "ws-finance",
+  "zone": "corp-lan",
+  "criticality": 3,
+  "role": "Corporate endpoint",
+  "data": [
+   "user-files"
+  ]
+ },
+ {
+  "id": "H09",
+  "kind": "process",
+  "name": "ws-engineer",
+  "zone": "corp-lan",
+  "criticality": 1,
+  "role": "Corporate endpoint",
+  "data": [
+   "user-files"
+  ]
+ },
+ {
+  "id": "H10",
+  "kind": "process",
+  "name": "ws-hr",
+  "zone": "corp-lan",
+  "criticality": 3,
+  "role": "Corporate endpoint",
+  "data": [
+   "user-files"
+  ]
+ },
+ {
+  "id": "H11",
+  "kind": "process",
+  "name": "ws-admin",
+  "zone": "corp-lan",
+  "criticality": 4,
+  "role": "Corporate endpoint",
+  "data": [
+   "user-files",
+   "domain-admin-credentials-cached"
+  ]
+ },
+ {
+  "id": "H12",
+  "kind": "process",
+  "name": "printer-floor2",
+  "zone": "corp-lan",
+  "criticality": 1,
+  "role": "Corporate endpoint",
+  "data": [
+   "user-files"
+  ]
+ },
+ {
+  "id": "H13",
+  "kind": "process",
+  "name": "dc01",
+  "zone": "server-lan",
+  "criticality": 5,
+  "role": "Domain controller",
+  "data": [
+   "ad-database",
+   "password-hashes"
+  ]
+ },
+ {
+  "id": "H14",
+  "kind": "process",
+  "name": "fileserver",
+  "zone": "server-lan",
+  "criticality": 3,
+  "role": "File server",
+  "data": [
+   "shared-documents"
+  ]
+ },
+ {
+  "id": "H15",
+  "kind": "process",
+  "name": "wiki",
+  "zone": "server-lan",
+  "criticality": 2,
+  "role": "Intranet wiki",
+  "data": [
+   "internal-docs"
+  ]
+ },
+ {
+  "id": "H16",
+  "kind": "process",
+  "name": "gitlab",
+  "zone": "server-lan",
+  "criticality": 4,
+  "role": "Source code and CI",
+  "data": [
+   "source-code",
+   "deploy-keys"
+  ]
+ },
+ {
+  "id": "H17",
+  "kind": "process",
+  "name": "app-server",
+  "zone": "server-lan",
+  "criticality": 4,
+  "role": "Business application backend",
+  "data": [
+   "session-data",
+   "db-credentials"
+  ]
+ },
+ {
+  "id": "H18",
+  "kind": "process",
+  "name": "backup",
+  "zone": "server-lan",
+  "criticality": 4,
+  "role": "Backup server",
+  "data": [
+   "db-backups"
+  ]
+ },
+ {
+  "id": "H19",
+  "kind": "process",
+  "name": "log-server",
+  "zone": "server-lan",
+  "criticality": 3,
+  "role": "Central logging",
+  "data": [
+   "audit-logs"
+  ]
+ },
+ {
+  "id": "H20",
+  "kind": "datastore",
+  "name": "db-customers",
+  "zone": "db-zone",
+  "criticality": 5,
+  "role": "Customer database",
+  "data": [
+   "customer-pii",
+   "payment-tokens"
+  ]
+ },
+ {
+  "id": "H21",
+  "kind": "datastore",
+  "name": "db-finance",
+  "zone": "db-zone",
+  "criticality": 5,
+  "role": "Finance database",
+  "data": [
+   "ledger",
+   "payroll"
+  ]
+ },
+ {
+  "id": "H22",
+  "kind": "datastore",
+  "name": "db-hr",
+  "zone": "db-zone",
+  "criticality": 3,
+  "role": "HR database (fully patched)",
+  "data": [
+   "hr-records"
+  ]
+ },
+ {
+  "id": "H23",
+  "kind": "process",
+  "name": "dev-ws1",
+  "zone": "dev-lan",
+  "criticality": 2,
+  "role": "Developer workstation",
+  "data": [
+   "source-checkouts"
+  ]
+ },
+ {
+  "id": "H24",
+  "kind": "process",
+  "name": "test-cms",
+  "zone": "dev-lan",
+  "criticality": 2,
+  "role": "Test CMS",
+  "data": [
+   "test-data"
+  ]
+ },
+ {
+  "id": "H25",
+  "kind": "process",
+  "name": "ci-runner",
+  "zone": "dev-lan",
+  "criticality": 3,
+  "role": "CI runner",
+  "data": [
+   "deploy-keys"
+  ]
+ },
+ {
+  "id": "H26",
+  "kind": "process",
+  "name": "jump-host",
+  "zone": "mgmt",
+  "criticality": 4,
+  "role": "Administrative jump host",
+  "data": [
+   "ssh-keys"
+  ]
+ },
+ {
+  "id": "H27",
+  "kind": "process",
+  "name": "monitoring",
+  "zone": "mgmt",
+  "criticality": 2,
+  "role": "Monitoring",
+  "data": [
+   "dashboards"
+  ]
+ },
+ {
+  "id": "F1",
+  "kind": "flow",
+  "src": "ext-customer",
+  "dst": "H01",
+  "protocol": "HTTPS",
+  "data": "orders",
+  "documented": true,
+  "cleartext": false,
+  "src_zone": "internet",
+  "dst_zone": "dmz"
+ },
+ {
+  "id": "F2",
+  "kind": "flow",
+  "src": "H01",
+  "dst": "H17",
+  "protocol": "HTTP",
+  "data": "order-requests",
+  "documented": true,
+  "cleartext": true,
+  "src_zone": "dmz",
+  "dst_zone": "server-lan"
+ },
+ {
+  "id": "F3",
+  "kind": "flow",
+  "src": "H17",
+  "dst": "H20",
+  "protocol": "MySQL",
+  "data": "customer-records",
+  "documented": true,
+  "cleartext": true,
+  "src_zone": "server-lan",
+  "dst_zone": "db-zone"
+ },
+ {
+  "id": "F4",
+  "kind": "flow",
+  "src": "H17",
+  "dst": "H21",
+  "protocol": "PostgreSQL",
+  "data": "invoices",
+  "documented": true,
+  "cleartext": true,
+  "src_zone": "server-lan",
+  "dst_zone": "db-zone"
+ },
+ {
+  "id": "F5",
+  "kind": "flow",
+  "src": "H18",
+  "dst": "H20",
+  "protocol": "SSH",
+  "data": "db-backup",
+  "documented": true,
+  "cleartext": false,
+  "src_zone": "server-lan",
+  "dst_zone": "db-zone"
+ },
+ {
+  "id": "F6",
+  "kind": "flow",
+  "src": "H18",
+  "dst": "H21",
+  "protocol": "SSH",
+  "data": "db-backup",
+  "documented": true,
+  "cleartext": false,
+  "src_zone": "server-lan",
+  "dst_zone": "db-zone"
+ },
+ {
+  "id": "F7",
+  "kind": "flow",
+  "src": "H18",
+  "dst": "H22",
+  "protocol": "SSH",
+  "data": "db-backup",
+  "documented": true,
+  "cleartext": false,
+  "src_zone": "server-lan",
+  "dst_zone": "db-zone"
+ },
+ {
+  "id": "F8",
+  "kind": "flow",
+  "src": "ext-partner",
+  "dst": "H05",
+  "protocol": "FTP",
+  "data": "partner-files",
+  "documented": true,
+  "cleartext": true,
+  "src_zone": "internet",
+  "dst_zone": "dmz"
+ },
+ {
+  "id": "F9",
+  "kind": "flow",
+  "src": "ext-employee",
+  "dst": "H04",
+  "protocol": "HTTPS",
+  "data": "vpn-session",
+  "documented": true,
+  "cleartext": false,
+  "src_zone": "internet",
+  "dst_zone": "dmz"
+ },
+ {
+  "id": "F10",
+  "kind": "flow",
+  "src": "H19",
+  "dst": "H27",
+  "protocol": "HTTP",
+  "data": "metrics",
+  "documented": true,
+  "cleartext": true,
+  "src_zone": "server-lan",
+  "dst_zone": "mgmt"
+ },
+ {
+  "id": "U1",
+  "kind": "flow",
+  "src": "H03",
+  "dst": "H13",
+  "protocol": "LDAP/SMB",
+  "ports": [
+   389,
+   445
+  ],
+  "data": "not in the flow inventory",
+  "documented": false,
+  "rule": 7,
+  "cleartext": true,
+  "src_zone": "dmz",
+  "dst_zone": "server-lan"
+ },
+ {
+  "id": "U2",
+  "kind": "flow",
+  "src": "H06",
+  "dst": "H15",
+  "protocol": "HTTP",
+  "ports": [
+   8090
+  ],
+  "data": "not in the flow inventory",
+  "documented": false,
+  "rule": 8,
+  "cleartext": true,
+  "src_zone": "dmz",
+  "dst_zone": "server-lan"
+ },
+ {
+  "id": "U3",
+  "kind": "flow",
+  "src": "H01",
+  "dst": "H20",
+  "protocol": "MySQL",
+  "ports": [
+   3306
+  ],
+  "data": "not in the flow inventory",
+  "documented": false,
+  "rule": 9,
+  "cleartext": true,
+  "src_zone": "dmz",
+  "dst_zone": "db-zone"
+ },
+ {
+  "id": "T1",
+  "kind": "trust",
+  "src": "H26",
+  "dst": "H18",
+  "protocol": "ssh-key",
+  "data": "ssh-key",
+  "grants": "user",
+  "requires": "user on source",
+  "src_zone": "mgmt",
+  "dst_zone": "server-lan",
+  "usable": true
+ },
+ {
+  "id": "T2",
+  "kind": "trust",
+  "src": "H26",
+  "dst": "H20",
+  "protocol": "ssh-key",
+  "data": "ssh-key",
+  "grants": "user",
+  "requires": "user on source",
+  "src_zone": "mgmt",
+  "dst_zone": "db-zone",
+  "usable": true
+ },
+ {
+  "id": "T3",
+  "kind": "trust",
+  "src": "H18",
+  "dst": "H21",
+  "protocol": "backup-agent-credentials",
+  "data": "backup-agent-credentials",
+  "grants": "user",
+  "requires": "user on source",
+  "src_zone": "server-lan",
+  "dst_zone": "db-zone",
+  "usable": true
+ },
+ {
+  "id": "T4",
+  "kind": "trust",
+  "src": "H16",
+  "dst": "H17",
+  "protocol": "ci-deploy-key",
+  "data": "ci-deploy-key",
+  "grants": "user",
+  "requires": "user on source",
+  "src_zone": "server-lan",
+  "dst_zone": "server-lan",
+  "usable": true
+ },
+ {
+  "id": "T5",
+  "kind": "trust",
+  "src": "H25",
+  "dst": "H16",
+  "protocol": "runner-token",
+  "data": "runner-token",
+  "grants": "user",
+  "requires": "user on source",
+  "src_zone": "dev-lan",
+  "dst_zone": "server-lan",
+  "usable": true
+ },
+ {
+  "id": "T6",
+  "kind": "trust",
+  "src": "H11",
+  "dst": "H13",
+  "protocol": "cached-domain-admin-credentials",
+  "data": "cached-domain-admin-credentials",
+  "grants": "root",
+  "requires": "root on source",
+  "src_zone": "corp-lan",
+  "dst_zone": "server-lan",
+  "usable": true
+ },
+ {
+  "id": "T7",
+  "kind": "trust",
+  "src": "H13",
+  "dst": "H14",
+  "protocol": "domain-admin",
+  "data": "domain-admin",
+  "grants": "root",
+  "requires": "root on source",
+  "src_zone": "server-lan",
+  "dst_zone": "server-lan",
+  "usable": true
+ },
+ {
+  "id": "T8",
+  "kind": "trust",
+  "src": "H13",
+  "dst": "H26",
+  "protocol": "domain-admin",
+  "data": "domain-admin",
+  "grants": "root",
+  "requires": "root on source",
+  "src_zone": "server-lan",
+  "dst_zone": "mgmt",
+  "usable": true
+ },
+ {
+  "id": "T9",
+  "kind": "trust",
+  "src": "H17",
+  "dst": "H20",
+  "protocol": "db-credentials-in-config",
+  "data": "db-credentials-in-config",
+  "grants": "user",
+  "requires": "user on source",
+  "src_zone": "server-lan",
+  "dst_zone": "db-zone",
+  "usable": true
+ }
+]

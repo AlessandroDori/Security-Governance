@@ -1,0 +1,359 @@
+{
+ "strict_nvd": false,
+ "window_hours": 24.0,
+ "states": 55,
+ "edges": 278,
+ "max_steps": 8,
+ "cap": 2000000,
+ "goals": {
+  "G1": {
+   "host": "H20",
+   "privilege": "root",
+   "impact": 10.0,
+   "description": "Exfiltrate customer PII",
+   "exact": {
+    "mtao": 6.263400130335613,
+    "likelihood": 0.7703001726955533,
+    "impact": 10.0,
+    "risk": 7.703001726955533
+   },
+   "enumeration_seconds": 0.008,
+   "truncated": false,
+   "paths": 4026,
+   "by_length": {
+    "1": 0,
+    "2": 0,
+    "3": 7,
+    "4": 27,
+    "5": 122,
+    "6": 421,
+    "7": 1159,
+    "8": 2290
+   },
+   "by_scenario": {
+    "S1": 437,
+    "S2": 1601,
+    "S3": 1988
+   },
+   "growth_beyond_limit": {
+    "9": {
+     "paths": 7033,
+     "seconds": 0.01,
+     "truncated": false
+    },
+    "10": {
+     "paths": 9369,
+     "seconds": 0.02,
+     "truncated": false
+    }
+   },
+   "max_risk_enumerated": 7.703001726955533,
+   "min_steps": 3,
+   "top3": [
+    {
+     "route": "S2: H10 -[MC2]-> H26(user) -[T2]-> H20(user) -[CVE-2016-5195]-> H20(root)",
+     "mtao": 6.263400130335613,
+     "likelihood": 0.7703001726955533,
+     "risk": 7.703001726955533
+    },
+    {
+     "route": "S3: H11 -[MC2]-> H26(user) -[T2]-> H20(user) -[CVE-2016-5195]-> H20(root)",
+     "mtao": 6.263400130335613,
+     "likelihood": 0.7703001726955533,
+     "risk": 7.703001726955533
+    },
+    {
+     "route": "S2: H10 -[MC1]-> H12(user) -[MC2]-> H26(user) -[T2]-> H20(user) -[CVE-2016-5195]-> H20(root)",
+     "mtao": 7.374511241446725,
+     "likelihood": 0.7354510446999936,
+     "risk": 7.354510446999935
+    }
+   ]
+  },
+  "G2": {
+   "host": "H13",
+   "privilege": "root",
+   "impact": 10.0,
+   "description": "Take over the domain",
+   "exact": {
+    "mtao": 2.7437683284457477,
+    "likelihood": 0.8919691962486883,
+    "impact": 10.0,
+    "risk": 8.919691962486883
+   },
+   "enumeration_seconds": 0.0,
+   "truncated": false,
+   "paths": 1,
+   "by_length": {
+    "1": 0,
+    "2": 1,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0
+   },
+   "by_scenario": {
+    "S1": 0,
+    "S2": 0,
+    "S3": 1
+   },
+   "growth_beyond_limit": {
+    "9": {
+     "paths": 1,
+     "seconds": 0.0,
+     "truncated": false
+    },
+    "10": {
+     "paths": 1,
+     "seconds": 0.0,
+     "truncated": false
+    }
+   },
+   "max_risk_enumerated": 8.919691962486883,
+   "min_steps": 2,
+   "top3": [
+    {
+     "route": "S3: H11 -[CVE-2021-3156]-> H11(root) -[T6]-> H13(root)",
+     "mtao": 2.7437683284457477,
+     "likelihood": 0.8919691962486883,
+     "risk": 8.919691962486883
+    }
+   ]
+  },
+  "G3": {
+   "host": "H21",
+   "privilege": "user",
+   "impact": 8.0,
+   "description": "Read payroll and ledger",
+   "exact": {
+    "mtao": 3.1111111111111107,
+    "likelihood": 0.8784207116839919,
+    "impact": 8.0,
+    "risk": 7.0273656934719355
+   },
+   "enumeration_seconds": 0.003,
+   "truncated": false,
+   "paths": 892,
+   "by_length": {
+    "1": 0,
+    "2": 0,
+    "3": 2,
+    "4": 7,
+    "5": 32,
+    "6": 104,
+    "7": 267,
+    "8": 480
+   },
+   "by_scenario": {
+    "S1": 132,
+    "S2": 342,
+    "S3": 418
+   },
+   "growth_beyond_limit": {
+    "9": {
+     "paths": 1446,
+     "seconds": 0.01,
+     "truncated": false
+    },
+    "10": {
+     "paths": 1778,
+     "seconds": 0.01,
+     "truncated": false
+    }
+   },
+   "max_risk_enumerated": 7.0273656934719355,
+   "min_steps": 3,
+   "top3": [
+    {
+     "route": "S2: H10 -[MC2]-> H26(user) -[T1]-> H18(user) -[T3]-> H21(user)",
+     "mtao": 3.111111111111111,
+     "likelihood": 0.8784207116839919,
+     "risk": 7.0273656934719355
+    },
+    {
+     "route": "S3: H11 -[MC2]-> H26(user) -[T1]-> H18(user) -[T3]-> H21(user)",
+     "mtao": 3.111111111111111,
+     "likelihood": 0.8784207116839919,
+     "risk": 7.0273656934719355
+    },
+    {
+     "route": "S2: H10 -[MC1]-> H12(user) -[MC2]-> H26(user) -[T1]-> H18(user) -[T3]-> H21(user)",
+     "mtao": 4.222222222222222,
+     "likelihood": 0.8386801054884836,
+     "risk": 6.709440843907869
+    }
+   ]
+  }
+ },
+ "dijkstra_seconds": 0.0,
+ "scenario_risk": {
+  "S1": {
+   "G1": {
+    "mtao": 9.207844574780058,
+    "risk": 6.813629213600718
+   },
+   "G2": {
+    "mtao": null,
+    "risk": 0.0
+   },
+   "G3": {
+    "mtao": 7.111111111111111,
+    "risk": 5.948536633647251
+   }
+  },
+  "S2": {
+   "G1": {
+    "mtao": 6.263400130335613,
+    "risk": 7.703001726955533
+   },
+   "G2": {
+    "mtao": null,
+    "risk": 0.0
+   },
+   "G3": {
+    "mtao": 3.1111111111111107,
+    "risk": 7.0273656934719355
+   }
+  },
+  "S3": {
+   "G1": {
+    "mtao": 6.263400130335613,
+    "risk": 7.703001726955533
+   },
+   "G2": {
+    "mtao": 2.7437683284457477,
+    "risk": 8.919691962486883
+   },
+   "G3": {
+    "mtao": 3.1111111111111107,
+    "risk": 7.0273656934719355
+   }
+  }
+ },
+ "csv_rows_top": 2893,
+ "csv_rows_all": 4919,
+ "sensitivity": {
+  "base": {
+   "max": {
+    "G1": {
+     "risk": 7.703,
+     "mtao": 6.26
+    },
+    "G2": {
+     "risk": 8.92,
+     "mtao": 2.74
+    },
+    "G3": {
+     "risk": 7.027,
+     "mtao": 3.11
+    }
+   },
+   "S1": {
+    "G1": {
+     "risk": 6.814,
+     "mtao": 9.21
+    },
+    "G2": {
+     "risk": 0.0,
+     "mtao": null
+    },
+    "G3": {
+     "risk": 5.949,
+     "mtao": 7.11
+    }
+   }
+  },
+  "strict_nvd": {
+   "max": {
+    "G1": {
+     "risk": 7.703,
+     "mtao": 6.26
+    },
+    "G2": {
+     "risk": 8.92,
+     "mtao": 2.74
+    },
+    "G3": {
+     "risk": 7.027,
+     "mtao": 3.11
+    }
+   },
+   "S1": {
+    "G1": {
+     "risk": 6.814,
+     "mtao": 9.21
+    },
+    "G2": {
+     "risk": 0.0,
+     "mtao": null
+    },
+    "G3": {
+     "risk": 5.949,
+     "mtao": 7.11
+    }
+   }
+  },
+  "window_12h": {
+   "max": {
+    "G1": {
+     "risk": 5.934,
+     "mtao": 6.26
+    },
+    "G2": {
+     "risk": 7.956,
+     "mtao": 2.74
+    },
+    "G3": {
+     "risk": 6.173,
+     "mtao": 3.11
+    }
+   },
+   "S1": {
+    "G1": {
+     "risk": 4.643,
+     "mtao": 9.21
+    },
+    "G2": {
+     "risk": 0.0,
+     "mtao": null
+    },
+    "G3": {
+     "risk": 4.423,
+     "mtao": 7.11
+    }
+   }
+  },
+  "window_72h": {
+   "max": {
+    "G1": {
+     "risk": 9.167,
+     "mtao": 6.26
+    },
+    "G2": {
+     "risk": 9.626,
+     "mtao": 2.74
+    },
+    "G3": {
+     "risk": 7.662,
+     "mtao": 3.11
+    }
+   },
+   "S1": {
+    "G1": {
+     "risk": 8.8,
+     "mtao": 9.21
+    },
+    "G2": {
+     "risk": 0.0,
+     "mtao": null
+    },
+    "G3": {
+     "risk": 7.248,
+     "mtao": 7.11
+    }
+   }
+  }
+ }
+}

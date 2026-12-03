@@ -1,0 +1,8 @@
+src_zone\dst_zone,internet,dmz,corp-lan,server-lan,dev-lan,db-zone,mgmt
+internet,,21 25 53 80 443,,,,,
+dmz,,,22 445 3389,389 445 8080 8090,,3306,
+corp-lan,80 443,80 443,,389 443 445 8080 8090,,,22
+server-lan,,,3389,,,22 3306 5432,22 3000
+dev-lan,80 443,80,,22 443,,,
+db-zone,,,,,,,
+mgmt,,,22 445 3389,22 443,22,22 3306 5432,

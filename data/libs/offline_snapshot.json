@@ -1,0 +1,207 @@
+{
+ "_meta": {
+  "mode": "snapshot",
+  "WARNING": "OFFLINE SNAPSHOT written by hand from the author's recollection of CWE, CAPEC and ATT&CK. It is small and is NOT an official download. CAPEC to ATT&CK cross-references are almost empty on purpose: they could not be verified offline, so the MAPPER reports those hops as broken and uses the documented alternative chain.",
+  "replace_with": "python script/fetch_libs.py   (downloads the official CAPEC XML and the ATT&CK Enterprise STIX bundle into this folder; the MAPPER then switches to official mode automatically)"
+ },
+ "cwe_names": {
+  "CWE-20": "Improper Input Validation",
+  "CWE-22": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+  "CWE-77": "Improper Neutralization of Special Elements used in a Command ('Command Injection')",
+  "CWE-78": "Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')",
+  "CWE-94": "Improper Control of Generation of Code ('Code Injection')",
+  "CWE-120": "Buffer Copy without Checking Size of Input ('Classic Buffer Overflow')",
+  "CWE-193": "Off-by-one Error",
+  "CWE-287": "Improper Authentication",
+  "CWE-307": "Improper Restriction of Excessive Authentication Attempts",
+  "CWE-330": "Use of Insufficiently Random Values",
+  "CWE-362": "Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition')",
+  "CWE-400": "Uncontrolled Resource Consumption",
+  "CWE-416": "Use After Free",
+  "CWE-502": "Deserialization of Untrusted Data",
+  "CWE-665": "Improper Initialization",
+  "CWE-787": "Out-of-bounds Write",
+  "CWE-798": "Use of Hard-coded Credentials",
+  "CWE-917": "Improper Neutralization of Special Elements used in an Expression Language Statement",
+  "CWE-918": "Server-Side Request Forgery (SSRF)",
+  "CWE-1392": "Use of Default Credentials"
+ },
+ "capec": {
+  "CAPEC-126": {
+   "name": "Path Traversal",
+   "cwe": [
+    "CWE-22"
+   ],
+   "attack": []
+  },
+  "CAPEC-88": {
+   "name": "OS Command Injection",
+   "cwe": [
+    "CWE-78"
+   ],
+   "attack": []
+  },
+  "CAPEC-248": {
+   "name": "Command Injection",
+   "cwe": [
+    "CWE-77"
+   ],
+   "attack": []
+  },
+  "CAPEC-242": {
+   "name": "Code Injection",
+   "cwe": [
+    "CWE-94"
+   ],
+   "attack": []
+  },
+  "CAPEC-100": {
+   "name": "Overflow Buffers",
+   "cwe": [
+    "CWE-120"
+   ],
+   "attack": []
+  },
+  "CAPEC-26": {
+   "name": "Leveraging Race Conditions",
+   "cwe": [
+    "CWE-362"
+   ],
+   "attack": []
+  },
+  "CAPEC-664": {
+   "name": "Server Side Request Forgery",
+   "cwe": [
+    "CWE-918"
+   ],
+   "attack": []
+  },
+  "CAPEC-586": {
+   "name": "Object Injection",
+   "cwe": [
+    "CWE-502"
+   ],
+   "attack": []
+  },
+  "CAPEC-153": {
+   "name": "Input Data Manipulation",
+   "cwe": [
+    "CWE-20"
+   ],
+   "attack": []
+  },
+  "CAPEC-115": {
+   "name": "Authentication Bypass",
+   "cwe": [
+    "CWE-287"
+   ],
+   "attack": []
+  },
+  "CAPEC-49": {
+   "name": "Password Brute Forcing",
+   "cwe": [
+    "CWE-307"
+   ],
+   "attack": [
+    "T1110.001"
+   ]
+  },
+  "CAPEC-70": {
+   "name": "Try Common or Default Usernames and Passwords",
+   "cwe": [
+    "CWE-1392",
+    "CWE-798"
+   ],
+   "attack": [
+    "T1078.001"
+   ]
+  }
+ },
+ "attack": {
+  "T1190": {
+   "name": "Exploit Public-Facing Application",
+   "tactics": [
+    "initial-access"
+   ]
+  },
+  "T1133": {
+   "name": "External Remote Services",
+   "tactics": [
+    "initial-access",
+    "persistence"
+   ]
+  },
+  "T1210": {
+   "name": "Exploitation of Remote Services",
+   "tactics": [
+    "lateral-movement"
+   ]
+  },
+  "T1068": {
+   "name": "Exploitation for Privilege Escalation",
+   "tactics": [
+    "privilege-escalation"
+   ]
+  },
+  "T1078": {
+   "name": "Valid Accounts",
+   "tactics": [
+    "defense-evasion",
+    "initial-access",
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "T1078.001": {
+   "name": "Valid Accounts: Default Accounts",
+   "tactics": [
+    "defense-evasion",
+    "initial-access",
+    "persistence",
+    "privilege-escalation"
+   ]
+  },
+  "T1110": {
+   "name": "Brute Force",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "T1110.001": {
+   "name": "Brute Force: Password Guessing",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "T1087": {
+   "name": "Account Discovery",
+   "tactics": [
+    "discovery"
+   ]
+  },
+  "T1552": {
+   "name": "Unsecured Credentials",
+   "tactics": [
+    "credential-access"
+   ]
+  },
+  "T1059": {
+   "name": "Command and Scripting Interpreter",
+   "tactics": [
+    "execution"
+   ]
+  },
+  "T1021": {
+   "name": "Remote Services",
+   "tactics": [
+    "lateral-movement"
+   ]
+  },
+  "T1003": {
+   "name": "OS Credential Dumping",
+   "tactics": [
+    "credential-access"
+   ]
+  }
+ }
+}

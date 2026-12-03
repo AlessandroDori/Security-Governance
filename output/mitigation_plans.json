@@ -1,0 +1,1251 @@
+{
+ "total_cost": 246700,
+ "baseline": {
+  "goal_risk": {
+   "G1": 7.703001726955533,
+   "G2": 8.919691962486883,
+   "G3": 7.0273656934719355
+  },
+  "goal_mtao": {
+   "G1": 6.263400130335613,
+   "G2": 2.7437683284457477,
+   "G3": 3.1111111111111107
+  },
+  "scenario_risk": {
+   "S1": {
+    "G1": 6.813629213600718,
+    "G2": 0.0,
+    "G3": 5.948536633647251
+   },
+   "S2": {
+    "G1": 7.703001726955533,
+    "G2": 0.0,
+    "G3": 7.0273656934719355
+   },
+   "S3": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   }
+  },
+  "paths": {
+   "G1": 4026,
+   "G2": 1,
+   "G3": 892
+  }
+ },
+ "plans": {
+  "all": {
+   "mitigations": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "M11",
+    "M12",
+    "M13",
+    "M14",
+    "M15",
+    "M16",
+    "M17",
+    "M18"
+   ],
+   "cost": 246700,
+   "goal_risk": {
+    "G1": 0.0,
+    "G2": 0.0,
+    "G3": 0.0
+   },
+   "goal_mtao": {
+    "G1": null,
+    "G2": null,
+    "G3": null
+   },
+   "scenario_risk": {
+    "S1": {
+     "G1": 0.0,
+     "G2": 0.0,
+     "G3": 0.0
+    },
+    "S2": {
+     "G1": 0.0,
+     "G2": 0.0,
+     "G3": 0.0
+    },
+    "S3": {
+     "G1": 0.0,
+     "G2": 0.0,
+     "G3": 0.0
+    }
+   },
+   "surviving_paths": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0
+   },
+   "paths_removed_pct": {
+    "G1": 100.0,
+    "G2": 100.0,
+    "G3": 100.0
+   },
+   "risk_reduction_pct": {
+    "G1": 100.0,
+    "G2": 100.0,
+    "G3": 100.0
+   },
+   "obj1": 0.0,
+   "obj2": 0.0,
+   "worst_if_one_fails": 6.172983574,
+   "threat_severity_covered_pct": 27.9
+  },
+  "30%": {
+   "budget": 74010.0,
+   "subsets_evaluated": 38747,
+   "seconds_exact": 0.46,
+   "seconds_robust": 0.44,
+   "seconds_greedy": 0.0,
+   "exact": {
+    "mitigations": [
+     "M01",
+     "M08",
+     "M17"
+    ],
+    "cost": 12500,
+    "goal_risk": {
+     "G1": 0.0,
+     "G2": 0.0,
+     "G3": 0.0
+    },
+    "goal_mtao": {
+     "G1": null,
+     "G2": null,
+     "G3": null
+    },
+    "scenario_risk": {
+     "S1": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S2": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S3": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     }
+    },
+    "surviving_paths": {
+     "G1": 0,
+     "G2": 0,
+     "G3": 0
+    },
+    "paths_removed_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "risk_reduction_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "obj1": 0.0,
+    "obj2": 0.0,
+    "worst_if_one_fails": 22.873782289,
+    "threat_severity_covered_pct": 5.9
+   },
+   "robust": {
+    "mitigations": [
+     "M01",
+     "M02",
+     "M03",
+     "M07",
+     "M08",
+     "M09",
+     "M10",
+     "M12",
+     "M15",
+     "M16",
+     "M17"
+    ],
+    "cost": 71700,
+    "goal_risk": {
+     "G1": 0.0,
+     "G2": 0.0,
+     "G3": 0.0
+    },
+    "goal_mtao": {
+     "G1": null,
+     "G2": null,
+     "G3": null
+    },
+    "scenario_risk": {
+     "S1": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S2": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S3": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     }
+    },
+    "surviving_paths": {
+     "G1": 0,
+     "G2": 0,
+     "G3": 0
+    },
+    "paths_removed_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "risk_reduction_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "obj1": 0.0,
+    "obj2": 0.0,
+    "worst_if_one_fails": 7.027365693,
+    "threat_severity_covered_pct": 26.4
+   },
+   "greedy": {
+    "mitigations": [
+     "M01",
+     "M08",
+     "M17"
+    ],
+    "cost": 12500,
+    "goal_risk": {
+     "G1": 0.0,
+     "G2": 0.0,
+     "G3": 0.0
+    },
+    "goal_mtao": {
+     "G1": null,
+     "G2": null,
+     "G3": null
+    },
+    "scenario_risk": {
+     "S1": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S2": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S3": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     }
+    },
+    "surviving_paths": {
+     "G1": 0,
+     "G2": 0,
+     "G3": 0
+    },
+    "paths_removed_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "risk_reduction_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "obj1": 0.0,
+    "obj2": 0.0,
+    "worst_if_one_fails": 22.873782289,
+    "threat_severity_covered_pct": 5.9
+   },
+   "cvss_first": {
+    "mitigations": [
+     "M01",
+     "M02",
+     "M03",
+     "M04",
+     "M05",
+     "M06",
+     "M07",
+     "M09",
+     "M15"
+    ],
+    "cost": 74000,
+    "goal_risk": {
+     "G1": 0.0,
+     "G2": 8.919691962486883,
+     "G3": 7.0273656934719355
+    },
+    "goal_mtao": {
+     "G1": null,
+     "G2": 2.7437683284457477,
+     "G3": 3.1111111111111107
+    },
+    "scenario_risk": {
+     "S1": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S2": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 7.0273656934719355
+     },
+     "S3": {
+      "G1": 0.0,
+      "G2": 8.919691962486883,
+      "G3": 7.0273656934719355
+     }
+    },
+    "surviving_paths": {
+     "G1": 0,
+     "G2": 1,
+     "G3": 10
+    },
+    "paths_removed_pct": {
+     "G1": 100.0,
+     "G2": 0.0,
+     "G3": 98.9
+    },
+    "risk_reduction_pct": {
+     "G1": 100.0,
+     "G2": 0.0,
+     "G3": 0.0
+    },
+    "obj1": 15.947057655958819,
+    "obj2": 22.974423349430754,
+    "worst_if_one_fails": 23.650059383,
+    "threat_severity_covered_pct": 10.4
+   },
+   "coverage_per_euro": {
+    "mitigations": [
+     "M01",
+     "M03",
+     "M04",
+     "M06",
+     "M07",
+     "M08",
+     "M09",
+     "M12",
+     "M13",
+     "M15",
+     "M16",
+     "M17"
+    ],
+    "cost": 65700,
+    "goal_risk": {
+     "G1": 0.0,
+     "G2": 0.0,
+     "G3": 0.0
+    },
+    "goal_mtao": {
+     "G1": null,
+     "G2": null,
+     "G3": null
+    },
+    "scenario_risk": {
+     "S1": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S2": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S3": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     }
+    },
+    "surviving_paths": {
+     "G1": 0,
+     "G2": 0,
+     "G3": 0
+    },
+    "paths_removed_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "risk_reduction_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "obj1": 0.0,
+    "obj2": 0.0,
+    "worst_if_one_fails": 7.027365693,
+    "threat_severity_covered_pct": 21.5
+   }
+  },
+  "60%": {
+   "budget": 148020.0,
+   "subsets_evaluated": 124685,
+   "seconds_exact": 0.66,
+   "seconds_robust": 1.58,
+   "seconds_greedy": 0.0,
+   "exact": {
+    "mitigations": [
+     "M01",
+     "M08",
+     "M17"
+    ],
+    "cost": 12500,
+    "goal_risk": {
+     "G1": 0.0,
+     "G2": 0.0,
+     "G3": 0.0
+    },
+    "goal_mtao": {
+     "G1": null,
+     "G2": null,
+     "G3": null
+    },
+    "scenario_risk": {
+     "S1": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S2": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S3": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     }
+    },
+    "surviving_paths": {
+     "G1": 0,
+     "G2": 0,
+     "G3": 0
+    },
+    "paths_removed_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "risk_reduction_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "obj1": 0.0,
+    "obj2": 0.0,
+    "worst_if_one_fails": 22.873782289,
+    "threat_severity_covered_pct": 5.9
+   },
+   "robust": {
+    "mitigations": [
+     "M01",
+     "M02",
+     "M03",
+     "M05",
+     "M07",
+     "M08",
+     "M09",
+     "M10",
+     "M12",
+     "M14",
+     "M15",
+     "M16",
+     "M17"
+    ],
+    "cost": 141700,
+    "goal_risk": {
+     "G1": 0.0,
+     "G2": 0.0,
+     "G3": 0.0
+    },
+    "goal_mtao": {
+     "G1": null,
+     "G2": null,
+     "G3": null
+    },
+    "scenario_risk": {
+     "S1": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S2": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S3": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     }
+    },
+    "surviving_paths": {
+     "G1": 0,
+     "G2": 0,
+     "G3": 0
+    },
+    "paths_removed_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "risk_reduction_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "obj1": 0.0,
+    "obj2": 0.0,
+    "worst_if_one_fails": 6.172983574,
+    "threat_severity_covered_pct": 27.9
+   },
+   "greedy": {
+    "mitigations": [
+     "M01",
+     "M08",
+     "M17"
+    ],
+    "cost": 12500,
+    "goal_risk": {
+     "G1": 0.0,
+     "G2": 0.0,
+     "G3": 0.0
+    },
+    "goal_mtao": {
+     "G1": null,
+     "G2": null,
+     "G3": null
+    },
+    "scenario_risk": {
+     "S1": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S2": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S3": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     }
+    },
+    "surviving_paths": {
+     "G1": 0,
+     "G2": 0,
+     "G3": 0
+    },
+    "paths_removed_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "risk_reduction_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "obj1": 0.0,
+    "obj2": 0.0,
+    "worst_if_one_fails": 22.873782289,
+    "threat_severity_covered_pct": 5.9
+   },
+   "cvss_first": {
+    "mitigations": [
+     "M01",
+     "M02",
+     "M03",
+     "M04",
+     "M05",
+     "M06",
+     "M07",
+     "M08",
+     "M09",
+     "M15"
+    ],
+    "cost": 82000,
+    "goal_risk": {
+     "G1": 0.0,
+     "G2": 0.0,
+     "G3": 7.0273656934719355
+    },
+    "goal_mtao": {
+     "G1": null,
+     "G2": null,
+     "G3": 3.1111111111111107
+    },
+    "scenario_risk": {
+     "S1": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S2": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 7.0273656934719355
+     },
+     "S3": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 7.0273656934719355
+     }
+    },
+    "surviving_paths": {
+     "G1": 0,
+     "G2": 0,
+     "G3": 8
+    },
+    "paths_removed_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 99.1
+    },
+    "risk_reduction_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 0.0
+    },
+    "obj1": 7.0273656934719355,
+    "obj2": 14.054731386943871,
+    "worst_if_one_fails": 15.947057656,
+    "threat_severity_covered_pct": 12.6
+   },
+   "coverage_per_euro": {
+    "mitigations": [
+     "M01",
+     "M02",
+     "M03",
+     "M04",
+     "M05",
+     "M06",
+     "M07",
+     "M08",
+     "M09",
+     "M10",
+     "M11",
+     "M12",
+     "M13",
+     "M15",
+     "M16",
+     "M17"
+    ],
+    "cost": 141700,
+    "goal_risk": {
+     "G1": 0.0,
+     "G2": 0.0,
+     "G3": 0.0
+    },
+    "goal_mtao": {
+     "G1": null,
+     "G2": null,
+     "G3": null
+    },
+    "scenario_risk": {
+     "S1": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S2": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     },
+     "S3": {
+      "G1": 0.0,
+      "G2": 0.0,
+      "G3": 0.0
+     }
+    },
+    "surviving_paths": {
+     "G1": 0,
+     "G2": 0,
+     "G3": 0
+    },
+    "paths_removed_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "risk_reduction_pct": {
+     "G1": 100.0,
+     "G2": 100.0,
+     "G3": 100.0
+    },
+    "obj1": 0.0,
+    "obj2": 0.0,
+    "worst_if_one_fails": 7.027365693,
+    "threat_severity_covered_pct": 27.9
+   }
+  }
+ },
+ "all_mitigations_effect": {
+  "M01": {
+   "cost": 4000,
+   "name": "Patch Apache httpd on H01",
+   "type": "patch",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 2654,
+    "G2": 0,
+    "G3": 274
+   },
+   "risk_reduction_total": 0.0
+  },
+  "M02": {
+   "cost": 9000,
+   "name": "Patch Exchange on H03",
+   "type": "patch",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 1450,
+    "G2": 0,
+    "G3": 274
+   },
+   "risk_reduction_total": 0.0
+  },
+  "M03": {
+   "cost": 6000,
+   "name": "Patch Pulse Secure on H04",
+   "type": "patch",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 3011,
+    "G2": 0,
+    "G3": 766
+   },
+   "risk_reduction_total": 0.0
+  },
+  "M04": {
+   "cost": 3000,
+   "name": "Retire vsftpd, move to SFTP on H05",
+   "type": "patch",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0
+   },
+   "risk_reduction_total": 0.0
+  },
+  "M05": {
+   "cost": 25000,
+   "name": "Patch Windows 7 workstations (upgrade to Windows 10)",
+   "type": "patch",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 3795,
+    "G2": 0,
+    "G3": 842
+   },
+   "risk_reduction_total": 0.0
+  },
+  "M06": {
+   "cost": 5000,
+   "name": "Patch Struts on H17",
+   "type": "patch",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0
+   },
+   "risk_reduction_total": 0.0
+  },
+  "M07": {
+   "cost": 3000,
+   "name": "Patch Zerologon and enforce secure channel on H13",
+   "type": "patch",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0
+   },
+   "risk_reduction_total": 0.0
+  },
+  "M08": {
+   "cost": 8000,
+   "name": "Patch Linux local privilege escalations (polkit, sudo) fleet-wide",
+   "type": "patch",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 0.0,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 91,
+    "G2": 1,
+    "G3": 14
+   },
+   "risk_reduction_total": 8.92
+  },
+  "M09": {
+   "cost": 15000,
+   "name": "Upgrade MySQL and kernel on H20",
+   "type": "patch",
+   "goal_risk": {
+    "G1": 0.0,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 4026,
+    "G2": 0,
+    "G3": 0
+   },
+   "risk_reduction_total": 7.703
+  },
+  "M10": {
+   "cost": 12000,
+   "name": "Block direct DMZ to DB flow (H01 to H20), route via application tier",
+   "type": "block_flow",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 2097,
+    "G2": 0,
+    "G3": 0
+   },
+   "risk_reduction_total": 0.0
+  },
+  "M11": {
+   "cost": 30000,
+   "name": "Segment corp-lan from server-lan (allow only AD and file services)",
+   "type": "block_flow",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0
+   },
+   "risk_reduction_total": 0.0
+  },
+  "M12": {
+   "cost": 10000,
+   "name": "Remove cached domain-admin credentials from H11 (tiered admin model, LAPS)",
+   "type": "remove_trust",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 0.0,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 91,
+    "G2": 1,
+    "G3": 14
+   },
+   "risk_reduction_total": 8.92
+  },
+  "M13": {
+   "cost": 7000,
+   "name": "Restrict VPN pool: block H04 to corp-lan except required ports",
+   "type": "block_flow",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 2518,
+    "G2": 0,
+    "G3": 766
+   },
+   "risk_reduction_total": 0.0
+  },
+  "M14": {
+   "cost": 45000,
+   "name": "Deploy EDR on all servers (halves exploit success: x2 mean time to attack)",
+   "type": "scale_time",
+   "goal_risk": {
+    "G1": 5.933623560547991,
+    "G2": 7.956090470565309,
+    "G3": 6.172983573723288
+   },
+   "paths_removed": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0
+   },
+   "risk_reduction_total": 3.587
+  },
+  "M15": {
+   "cost": 4000,
+   "name": "Patch Grafana and Confluence",
+   "type": "patch",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0
+   },
+   "risk_reduction_total": 0.0
+  },
+  "M16": {
+   "cost": 200,
+   "name": "Rotate default printer password",
+   "type": "fix_misconfig",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 2453,
+    "G2": 0,
+    "G3": 557
+   },
+   "risk_reduction_total": 0.0
+  },
+  "M17": {
+   "cost": 500,
+   "name": "Disable SSH password login and enable lockout on H26",
+   "type": "fix_misconfig",
+   "goal_risk": {
+    "G1": 7.297060474964052,
+    "G2": 8.919691962486883,
+    "G3": 6.657029851818496
+   },
+   "paths_removed": {
+    "G1": 2832,
+    "G2": 0,
+    "G3": 891
+   },
+   "risk_reduction_total": 0.776
+  },
+  "M18": {
+   "cost": 60000,
+   "name": "Full network IDS (detection only, no effect on path feasibility)",
+   "type": "detect_only",
+   "goal_risk": {
+    "G1": 7.703001726955533,
+    "G2": 8.919691962486883,
+    "G3": 7.0273656934719355
+   },
+   "paths_removed": {
+    "G1": 0,
+    "G2": 0,
+    "G3": 0
+   },
+   "risk_reduction_total": 0.0
+  }
+ },
+ "pareto": [
+  {
+   "cost": 0,
+   "obj1": 23.650059383,
+   "mitigations": []
+  },
+  {
+   "cost": 500,
+   "obj1": 22.873782289,
+   "mitigations": [
+    "M17"
+   ]
+  },
+  {
+   "cost": 4500,
+   "obj1": 22.873782289,
+   "mitigations": [
+    "M01",
+    "M17"
+   ]
+  },
+  {
+   "cost": 8000,
+   "obj1": 14.73036742,
+   "mitigations": [
+    "M08"
+   ]
+  },
+  {
+   "cost": 8500,
+   "obj1": 6.813629214,
+   "mitigations": [
+    "M08",
+    "M17"
+   ]
+  },
+  {
+   "cost": 12500,
+   "obj1": 0.0,
+   "mitigations": [
+    "M01",
+    "M08",
+    "M17"
+   ]
+  }
+ ],
+ "critical_top": [
+  {
+   "element": "cve H20 CVE-2016-5195",
+   "type": "cve",
+   "paths_broken": 4026,
+   "share_of_all_paths_pct": 81.8,
+   "share_G1_pct": 100.0,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 0.0,
+   "cvss": 7.0,
+   "risk_G1_if_removed": 0.0,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  },
+  {
+   "element": "cve H04 CVE-2019-11510",
+   "type": "cve",
+   "paths_broken": 3777,
+   "share_of_all_paths_pct": 76.8,
+   "share_G1_pct": 74.8,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 85.9,
+   "cvss": 10.0,
+   "risk_G1_if_removed": 7.7,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  },
+  {
+   "element": "mc MC2",
+   "type": "mc",
+   "paths_broken": 3723,
+   "share_of_all_paths_pct": 75.7,
+   "share_G1_pct": 70.3,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 99.9,
+   "cvss": "",
+   "risk_G1_if_removed": 7.3,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 6.66
+  },
+  {
+   "element": "cve H08 CVE-2019-0708",
+   "type": "cve",
+   "paths_broken": 3624,
+   "share_of_all_paths_pct": 73.7,
+   "share_G1_pct": 73.6,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 74.0,
+   "cvss": 9.8,
+   "risk_G1_if_removed": 7.7,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  },
+  {
+   "element": "cve H07 CVE-2017-0144",
+   "type": "cve",
+   "paths_broken": 3590,
+   "share_of_all_paths_pct": 73.0,
+   "share_G1_pct": 72.9,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 73.3,
+   "cvss": 8.8,
+   "risk_G1_if_removed": 7.7,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  },
+  {
+   "element": "cve H10 CVE-2021-34527",
+   "type": "cve",
+   "paths_broken": 3491,
+   "share_of_all_paths_pct": 71.0,
+   "share_G1_pct": 70.9,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 71.5,
+   "cvss": 8.8,
+   "risk_G1_if_removed": 7.7,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  },
+  {
+   "element": "cve H20 CVE-2012-2122",
+   "type": "cve",
+   "paths_broken": 3134,
+   "share_of_all_paths_pct": 63.7,
+   "share_G1_pct": 77.8,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 0.0,
+   "cvss": 8.1,
+   "risk_G1_if_removed": 7.7,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  },
+  {
+   "element": "mc MC1",
+   "type": "mc",
+   "paths_broken": 3010,
+   "share_of_all_paths_pct": 61.2,
+   "share_G1_pct": 60.9,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 62.4,
+   "cvss": "",
+   "risk_G1_if_removed": 7.7,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  },
+  {
+   "element": "cve H01 CVE-2021-41773",
+   "type": "cve",
+   "paths_broken": 2928,
+   "share_of_all_paths_pct": 59.5,
+   "share_G1_pct": 65.9,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 30.7,
+   "cvss": 9.8,
+   "risk_G1_if_removed": 7.7,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  },
+  {
+   "element": "hop H01 H20 3306",
+   "type": "hop",
+   "paths_broken": 2097,
+   "share_of_all_paths_pct": 42.6,
+   "share_G1_pct": 52.1,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 0.0,
+   "cvss": "",
+   "risk_G1_if_removed": 7.7,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  }
+ ],
+ "highest_cvss": [
+  {
+   "element": "cve H04 CVE-2019-11510",
+   "type": "cve",
+   "paths_broken": 3777,
+   "share_of_all_paths_pct": 76.8,
+   "share_G1_pct": 74.8,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 85.9,
+   "cvss": 10.0,
+   "risk_G1_if_removed": 7.7,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  },
+  {
+   "element": "cve H08 CVE-2019-0708",
+   "type": "cve",
+   "paths_broken": 3624,
+   "share_of_all_paths_pct": 73.7,
+   "share_G1_pct": 73.6,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 74.0,
+   "cvss": 9.8,
+   "risk_G1_if_removed": 7.7,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  },
+  {
+   "element": "cve H01 CVE-2021-41773",
+   "type": "cve",
+   "paths_broken": 2928,
+   "share_of_all_paths_pct": 59.5,
+   "share_G1_pct": 65.9,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 30.7,
+   "cvss": 9.8,
+   "risk_G1_if_removed": 7.7,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  },
+  {
+   "element": "cve H03 CVE-2021-26855",
+   "type": "cve",
+   "paths_broken": 1724,
+   "share_of_all_paths_pct": 35.0,
+   "share_G1_pct": 36.0,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 30.7,
+   "cvss": 9.1,
+   "risk_G1_if_removed": 7.7,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  },
+  {
+   "element": "cve H07 CVE-2017-0144",
+   "type": "cve",
+   "paths_broken": 3590,
+   "share_of_all_paths_pct": 73.0,
+   "share_G1_pct": 72.9,
+   "share_G2_pct": 0.0,
+   "share_G3_pct": 73.3,
+   "cvss": 8.8,
+   "risk_G1_if_removed": 7.7,
+   "risk_G2_if_removed": 8.92,
+   "risk_G3_if_removed": 7.03
+  }
+ ],
+ "seconds_total": 3.5
+}

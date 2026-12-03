@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+data/libs/capec_*.xml
+data/libs/enterprise-attack*.json

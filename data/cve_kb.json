@@ -1,0 +1,212 @@
+{
+ "_meta": {
+  "provenance": "OFFLINE KNOWLEDGE BASE written from the author's recollection of the NVD records (CVSS v3.x base vectors, primary CWE, paraphrased summaries). It was NOT checked against NVD because the build environment had no network access.",
+  "how_to_verify": "python script/fetch_libs.py   (downloads NVD CVE API 2.0 records into data/libs/nvd/; they then override this file entry by entry)",
+  "cwe_confidence_legend": {
+   "high": "believed correct",
+   "medium": "probably correct",
+   "low": "uncertain; NVD may list NVD-CWE-noinfo or Other"
+  }
+ },
+ "CVE-2021-41773": {
+  "summary": "A flaw in path normalization in Apache HTTP Server 2.4.49 lets an attacker map URLs to files outside the expected document root (path traversal), disclosing files and the source of CGI scripts.",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+  "base_score": 7.5,
+  "cwe": [
+   "CWE-22"
+  ],
+  "cwe_confidence": "high"
+ },
+ "CVE-2021-26855": {
+  "summary": "Microsoft Exchange Server remote code execution reachable without authentication through a server-side request forgery in the front end (ProxyLogon).",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 9.8,
+  "cwe": [
+   "CWE-918"
+  ],
+  "cwe_confidence": "high"
+ },
+ "CVE-2019-11510": {
+  "summary": "Pre-authentication arbitrary file read in Pulse Connect Secure that exposes credentials and session data.",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+  "base_score": 10.0,
+  "cwe": [
+   "CWE-22"
+  ],
+  "cwe_confidence": "high"
+ },
+ "CVE-2011-2523": {
+  "summary": "The vsftpd 2.3.4 package was distributed with a backdoor that opens a command shell on a remote port, giving remote code execution.",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 9.8,
+  "cwe": [
+   "CWE-78"
+  ],
+  "cwe_confidence": "low"
+ },
+ "CVE-2017-0144": {
+  "summary": "SMBv1 remote code execution vulnerability (EternalBlue).",
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 8.1,
+  "cwe": [
+   "NVD-CWE-noinfo"
+  ],
+  "cwe_confidence": "low"
+ },
+ "CVE-2019-0708": {
+  "summary": "Remote Desktop Services remote code execution vulnerability (BlueKeep), exploitable before authentication.",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 9.8,
+  "cwe": [
+   "CWE-416"
+  ],
+  "cwe_confidence": "medium"
+ },
+ "CVE-2021-4034": {
+  "summary": "Local privilege escalation to root in polkit pkexec (PwnKit).",
+  "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 7.8,
+  "cwe": [
+   "CWE-787"
+  ],
+  "cwe_confidence": "high"
+ },
+ "CVE-2021-34527": {
+  "summary": "Windows Print Spooler remote code execution vulnerability (PrintNightmare) available to authenticated users.",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 8.8,
+  "cwe": [
+   "NVD-CWE-noinfo"
+  ],
+  "cwe_confidence": "low"
+ },
+ "CVE-2021-3156": {
+  "summary": "Local privilege escalation in sudo through a heap-based buffer overflow (Baron Samedit).",
+  "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 7.8,
+  "cwe": [
+   "CWE-193"
+  ],
+  "cwe_confidence": "medium"
+ },
+ "CVE-2020-1472": {
+  "summary": "Netlogon elevation of privilege: an unauthenticated attacker can establish a vulnerable secure channel to a domain controller and take over the domain (Zerologon).",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+  "base_score": 10.0,
+  "cwe": [
+   "CWE-330"
+  ],
+  "cwe_confidence": "high"
+ },
+ "CVE-2017-7494": {
+  "summary": "Samba remote code execution: a client can upload a shared library to a writable share and make the server load it (SambaCry).",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 9.8,
+  "cwe": [
+   "CWE-94"
+  ],
+  "cwe_confidence": "medium"
+ },
+ "CVE-2022-26134": {
+  "summary": "Atlassian Confluence unauthenticated remote code execution through OGNL injection.",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 9.8,
+  "cwe": [
+   "CWE-917"
+  ],
+  "cwe_confidence": "high"
+ },
+ "CVE-2021-22205": {
+  "summary": "GitLab remote code execution through improper validation of image files passed to ExifTool.",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+  "base_score": 10.0,
+  "cwe": [
+   "CWE-94"
+  ],
+  "cwe_confidence": "medium"
+ },
+ "CVE-2017-5638": {
+  "summary": "Apache Struts remote code execution through the Content-Type header (OGNL injection).",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+  "base_score": 10.0,
+  "cwe": [
+   "CWE-20"
+  ],
+  "cwe_confidence": "high"
+ },
+ "CVE-2022-0847": {
+  "summary": "Linux kernel local privilege escalation by overwriting read-only files through pipe buffer flags (Dirty Pipe).",
+  "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 7.8,
+  "cwe": [
+   "CWE-665"
+  ],
+  "cwe_confidence": "high"
+ },
+ "CVE-2021-44228": {
+  "summary": "Apache Log4j2 remote code execution through JNDI lookups in logged messages (Log4Shell).",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+  "base_score": 10.0,
+  "cwe": [
+   "CWE-20",
+   "CWE-400",
+   "CWE-502",
+   "CWE-917"
+  ],
+  "cwe_confidence": "high"
+ },
+ "CVE-2012-2122": {
+  "summary": "MySQL authentication bypass: a flawed password comparison lets an attacker log in without knowing the password.",
+  "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 8.1,
+  "cwe": [
+   "CWE-287"
+  ],
+  "cwe_confidence": "medium"
+ },
+ "CVE-2016-5195": {
+  "summary": "Linux kernel local privilege escalation through a race condition in copy-on-write handling (Dirty COW).",
+  "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 7.8,
+  "cwe": [
+   "CWE-362"
+  ],
+  "cwe_confidence": "high"
+ },
+ "CVE-2022-22965": {
+  "summary": "Spring Framework remote code execution through data binding on JDK 9 and later (Spring4Shell).",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 9.8,
+  "cwe": [
+   "CWE-94"
+  ],
+  "cwe_confidence": "high"
+ },
+ "CVE-2018-7600": {
+  "summary": "Drupal core remote code execution (Drupalgeddon2).",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+  "base_score": 9.8,
+  "cwe": [
+   "CWE-20"
+  ],
+  "cwe_confidence": "high"
+ },
+ "CVE-2018-15473": {
+  "summary": "OpenSSH user enumeration: authentication behaviour differs between valid and invalid usernames.",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+  "base_score": 5.3,
+  "cwe": [
+   "CWE-362"
+  ],
+  "cwe_confidence": "medium"
+ },
+ "CVE-2021-43798": {
+  "summary": "Grafana path traversal that allows arbitrary local file read through the plugin endpoint.",
+  "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+  "base_score": 7.5,
+  "cwe": [
+   "CWE-22"
+  ],
+  "cwe_confidence": "high"
+ }
+}

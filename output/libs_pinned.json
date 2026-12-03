@@ -1,0 +1,22 @@
+{
+ "mode": "official",
+ "pins": [
+  {
+   "library": "CAPEC",
+   "file": "capec_latest.xml",
+   "version": "3.9",
+   "release_date": "2023-01-24",
+   "sha256": "70279a2dff0cb0ad79e546adb07828335a704ad5210e047e09e986172fc9e34d",
+   "bytes": 3849998,
+   "patterns": 559
+  },
+  {
+   "library": "ATT&CK Enterprise",
+   "file": "enterprise-attack.json",
+   "version": "20.1",
+   "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+   "bytes": 55277605,
+   "techniques": 706
+  }
+ ]
+}

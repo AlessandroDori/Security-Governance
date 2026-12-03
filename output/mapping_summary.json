@@ -1,0 +1,186 @@
+{
+ "mode": "official",
+ "capec_source": "official",
+ "attack_source": "official",
+ "unique_cves": 22,
+ "misconfigurations": 2,
+ "cve_with_cwe": 19,
+ "cve_with_capec": 15,
+ "cve_full_primary_chain": 6,
+ "cve_mapped_any_chain": 19,
+ "mc_full_primary_chain": 1,
+ "mc_mapped_any_chain": 2,
+ "cve_with_cwe_pct": 86.4,
+ "cve_with_capec_pct": 68.2,
+ "cve_full_primary_chain_pct": 27.3,
+ "cve_mapped_any_chain_pct": 86.4,
+ "unmapped_or_partial": [
+  {
+   "id": "CVE-2021-41773",
+   "hosts": "H01",
+   "status": "PARTIAL",
+   "broken_at": "ATT&CK",
+   "reason": "CAPEC-126, CAPEC-64, CAPEC-76, CAPEC-78, CAPEC-79 carry no ATT&CK mapping present in the bundle",
+   "fallback": "T1190"
+  },
+  {
+   "id": "CVE-2021-26855",
+   "hosts": "H03",
+   "status": "PARTIAL",
+   "broken_at": "ATT&CK",
+   "reason": "CAPEC-664 carry no ATT&CK mapping present in the bundle",
+   "fallback": "T1190"
+  },
+  {
+   "id": "CVE-2019-11510",
+   "hosts": "H04",
+   "status": "PARTIAL",
+   "broken_at": "ATT&CK",
+   "reason": "CAPEC-126, CAPEC-64, CAPEC-76, CAPEC-78, CAPEC-79 carry no ATT&CK mapping present in the bundle",
+   "fallback": "T1190;T1552"
+  },
+  {
+   "id": "CVE-2011-2523",
+   "hosts": "H05",
+   "status": "PARTIAL",
+   "broken_at": "ATT&CK",
+   "reason": "CAPEC-108, CAPEC-15, CAPEC-43, CAPEC-6, CAPEC-88 carry no ATT&CK mapping present in the bundle",
+   "fallback": ""
+  },
+  {
+   "id": "CVE-2017-0144",
+   "hosts": "H07",
+   "status": "NONE",
+   "broken_at": "CWE",
+   "reason": "the weakness list is ['NVD-CWE-noinfo']: there is no CWE to follow",
+   "fallback": "T1210"
+  },
+  {
+   "id": "CVE-2019-0708",
+   "hosts": "H08",
+   "status": "PARTIAL",
+   "broken_at": "CAPEC",
+   "reason": "no CAPEC pattern lists CWE-416 as a related weakness",
+   "fallback": "T1210"
+  },
+  {
+   "id": "CVE-2021-4034",
+   "hosts": "H09;H21",
+   "status": "PARTIAL",
+   "broken_at": "ATT&CK",
+   "reason": "CAPEC-540 carry no ATT&CK mapping present in the bundle",
+   "fallback": "T1068"
+  },
+  {
+   "id": "CVE-2021-34527",
+   "hosts": "H10",
+   "status": "NONE",
+   "broken_at": "CWE",
+   "reason": "the weakness list is ['NVD-CWE-noinfo']: there is no CWE to follow",
+   "fallback": "T1210"
+  },
+  {
+   "id": "CVE-2021-3156",
+   "hosts": "H11;H25",
+   "status": "PARTIAL",
+   "broken_at": "CAPEC",
+   "reason": "no CAPEC pattern lists CWE-193 as a related weakness",
+   "fallback": "T1068"
+  },
+  {
+   "id": "MC1",
+   "hosts": "H12",
+   "status": "PARTIAL",
+   "broken_at": "CAPEC",
+   "reason": "no CAPEC pattern lists CWE-1392 as a related weakness",
+   "fallback": "T1078.001"
+  },
+  {
+   "id": "CVE-2020-1472",
+   "hosts": "H13",
+   "status": "NONE",
+   "broken_at": "CWE",
+   "reason": "the weakness list is ['NVD-CWE-noinfo']: there is no CWE to follow",
+   "fallback": "T1068"
+  },
+  {
+   "id": "CVE-2022-26134",
+   "hosts": "H15",
+   "status": "PARTIAL",
+   "broken_at": "CAPEC",
+   "reason": "no CAPEC pattern lists CWE-917 as a related weakness",
+   "fallback": "T1190"
+  },
+  {
+   "id": "CVE-2017-5638",
+   "hosts": "H17",
+   "status": "PARTIAL",
+   "broken_at": "CAPEC",
+   "reason": "no CAPEC pattern lists CWE-755 as a related weakness",
+   "fallback": ""
+  },
+  {
+   "id": "CVE-2022-0847",
+   "hosts": "H18",
+   "status": "PARTIAL",
+   "broken_at": "ATT&CK",
+   "reason": "CAPEC-26, CAPEC-29 carry no ATT&CK mapping present in the bundle",
+   "fallback": "T1068"
+  },
+  {
+   "id": "CVE-2016-5195",
+   "hosts": "H20",
+   "status": "PARTIAL",
+   "broken_at": "ATT&CK",
+   "reason": "CAPEC-26, CAPEC-29 carry no ATT&CK mapping present in the bundle",
+   "fallback": "T1068"
+  },
+  {
+   "id": "CVE-2018-15473",
+   "hosts": "H26",
+   "status": "PARTIAL",
+   "broken_at": "ATT&CK",
+   "reason": "CAPEC-26, CAPEC-29 carry no ATT&CK mapping present in the bundle",
+   "fallback": "T1087"
+  },
+  {
+   "id": "CVE-2021-43798",
+   "hosts": "H27",
+   "status": "PARTIAL",
+   "broken_at": "ATT&CK",
+   "reason": "CAPEC-126, CAPEC-64, CAPEC-76, CAPEC-78, CAPEC-79 carry no ATT&CK mapping present in the bundle",
+   "fallback": ""
+  }
+ ],
+ "fully_unmapped": [
+  "CVE-2011-2523",
+  "CVE-2017-5638",
+  "CVE-2021-43798"
+ ],
+ "stride_rationale": "A technique takes the STRIDE category of the security property it violates in the target. Exploiting a service alters what the host runs (Tampering) and gives rights the attacker should not have (Elevation of privilege); privilege escalation is Elevation of privilege; use of stolen, default or guessed accounts is Spoofing (and Elevation of privilege when the account is privileged); account and credential discovery is Information disclosure; log clearing and tool disabling is Repudiation; impact techniques are Tampering or Denial of service. Technique-specific rules are applied first, otherwise the union over the technique's tactics. Sub-techniques inherit the tag of their parent.",
+ "pins": [
+  {
+   "library": "CAPEC",
+   "file": "capec_latest.xml",
+   "version": "3.9",
+   "release_date": "2023-01-24",
+   "sha256": "70279a2dff0cb0ad79e546adb07828335a704ad5210e047e09e986172fc9e34d",
+   "bytes": 3849998,
+   "patterns": 559
+  },
+  {
+   "library": "ATT&CK Enterprise",
+   "file": "enterprise-attack.json",
+   "version": "20.1",
+   "sha256": "539a843a7b53ed9749740b2123dddae3726b1a4831841c32aca740b011b910b5",
+   "bytes": 55277605,
+   "techniques": 706
+  }
+ ],
+ "cwe_sources": [
+  "classification rule",
+  "nvd"
+ ],
+ "generated": "2026-12-03 10:30 UTC",
+ "seconds": 0.41
+}
